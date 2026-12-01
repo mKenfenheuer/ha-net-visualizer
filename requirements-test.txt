@@ -1,2 +1,4 @@
 pytest-homeassistant-custom-component
 home-assistant-frontend
+# Real zigpy types for the in-process ZHA data test
+zigpy
