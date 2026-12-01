@@ -47,9 +47,16 @@ def _role(device_type: str | None, rx_on_when_idle: bool | None) -> str:
     return ROLE_UNKNOWN
 
 
+def _field(obj: Any, name: str) -> Any:
+    """Read a key from a dict or an attribute from an object."""
+    if isinstance(obj, dict):
+        return obj.get(name)
+    return getattr(obj, name, None)
+
+
 def _rx_on_when_idle(device: dict[str, Any]) -> bool | None:
-    descriptor = (device.get("signature") or {}).get("node_descriptor") or {}
-    flags = to_int(descriptor.get("mac_capability_flags"))
+    descriptor = _field(device.get("signature") or {}, "node_descriptor")
+    flags = to_int(_field(descriptor, "mac_capability_flags"))
     if flags is None:
         return None
     return bool(flags & MAC_CAP_RX_ON_WHEN_IDLE)
@@ -83,7 +90,7 @@ def add_zigbee(
     known: set[str] = set()
     root: str | None = None
     for device in devices:
-        ieee = device.get("ieee")
+        ieee = str(device.get("ieee") or "")
         if not ieee:
             continue
         node_id = zigbee_node_id(ieee)
@@ -134,12 +141,12 @@ def add_zigbee(
             root = node_id
 
     for device in devices:
-        ieee = device.get("ieee")
+        ieee = str(device.get("ieee") or "")
         if not ieee:
             continue
         reporter = zigbee_node_id(ieee)
         for neighbor in device.get("neighbors") or []:
-            n_ieee = neighbor.get("ieee")
+            n_ieee = str(neighbor.get("ieee") or "")
             if not n_ieee:
                 continue
             relationship = (neighbor.get("relationship") or "").lower()

@@ -20,6 +20,8 @@ from homeassistant.helpers import (
     device_registry as dr,
     entity_registry as er,
 )
+from homeassistant.helpers.json import json_bytes
+from homeassistant.util.json import json_loads
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -62,15 +64,14 @@ def device_meta(hass: HomeAssistant, domains: set[str]) -> dict[str, dict[str, A
     dev_reg = dr.async_get(hass)
     area_reg = ar.async_get(hass)
     ent_reg = er.async_get(hass)
-    entry_ids = {
-        entry.entry_id
+    devices = {
+        device.id: device
         for domain in domains
         for entry in hass.config_entries.async_entries(domain)
+        for device in dr.async_entries_for_config_entry(dev_reg, entry.entry_id)
     }
     result: dict[str, dict[str, Any]] = {}
-    for device in dev_reg.devices.values():
-        if not entry_ids.intersection(device.config_entries):
-            continue
+    for device in devices.values():
         area = area_reg.async_get_area(device.area_id) if device.area_id else None
         result[device.id] = {
             "name": device.name_by_user or device.name,
@@ -126,10 +127,14 @@ def zha_devices(hass: HomeAssistant) -> tuple[list[dict[str, Any]], dict[str, An
         )
 
         proxy = get_zha_gateway_proxy(hass)
-        devices = [dict(p.zha_device_info) for p in proxy.device_proxies.values()]
+        raw = [p.zha_device_info for p in proxy.device_proxies.values()]
     except ImportError:
         gateway = zha_gateway(hass)
-        devices = [dict(d.zha_device_info) for d in gateway.devices.values()]
+        raw = [d.zha_device_info for d in gateway.devices.values()]
+    # In-process the info holds zigpy objects (EUI64, NodeDescriptor, ...).
+    # Round-trip through Home Assistant's JSON encoder so the data has exactly
+    # the shape the ``zha/devices`` WebSocket command returns.
+    devices = [json_loads(json_bytes(info)) for info in raw]
 
     network: dict[str, Any] = {}
     try:

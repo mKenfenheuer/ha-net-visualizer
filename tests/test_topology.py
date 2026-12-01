@@ -331,3 +331,60 @@ def test_empty() -> None:
     snapshot = build_topology(hub_name="Home")
     assert [n["id"] for n in snapshot["nodes"]] == ["hub"]
     assert snapshot["issues"] == []
+
+
+def test_zigbee_in_process_objects() -> None:
+    """ZHA's in-process info holds zigpy objects; both raw and encoded work."""
+    from homeassistant.helpers.json import json_bytes
+    from homeassistant.util.json import json_loads
+    import zigpy.types as t
+    import zigpy.zdo.types as zdo_t
+
+    descriptor = zdo_t.NodeDescriptor(
+        logical_type=zdo_t.LogicalType.EndDevice,
+        complex_descriptor_available=0,
+        user_descriptor_available=0,
+        reserved=0,
+        aps_flags=0,
+        frequency_band=zdo_t.NodeDescriptor.FrequencyBand.Freq2400MHz,
+        mac_capability_flags=zdo_t.NodeDescriptor.MACCapabilityFlags.AllocateAddress,
+        manufacturer_code=4742,
+        maximum_buffer_size=74,
+        maximum_incoming_transfer_size=404,
+        server_mask=10752,
+        maximum_outgoing_transfer_size=404,
+        descriptor_capability_field=zdo_t.NodeDescriptor.DescriptorCapability.NONE,
+    )
+    coordinator = {
+        **ZHA_DEVICES[0],
+        "ieee": str(t.EUI64.convert(COORD)),  # HA converts ieee with str()
+        "nwk": t.NWK(0),
+        "neighbors": [_neighbor(SENSOR, "EndDevice", "Child", 200, rx="Off")],
+    }
+    sensor = {
+        **ZHA_DEVICES[3],
+        "ieee": str(t.EUI64.convert(SENSOR)),
+        "nwk": t.NWK(0x1234),
+        "signature": {"node_descriptor": descriptor},
+    }
+    for devices in (
+        [coordinator, sensor],
+        [json_loads(json_bytes(d)) for d in (coordinator, sensor)],
+    ):
+        nodes = _nodes(build_topology(hub_name="Home", zigbee_devices=devices))
+        node = nodes[f"zigbee:{SENSOR}"]
+        assert node["role"] == "sleepy_end_device"
+        assert node["parent"] == f"zigbee:{COORD}"
+        assert node["attrs"]["nwk"] == "0x1234"
+
+
+def test_broken_source_does_not_break_snapshot() -> None:
+    """An exception in one protocol is reported, the rest still builds."""
+    snapshot = build_topology(
+        hub_name="Home",
+        zigbee_devices=[{"ieee": COORD, "neighbors": "not a list of dicts"}],
+        matter_nodes=MATTER_NODES,
+        sources={"zha": {"available": True}},
+    )
+    assert snapshot["sources"]["zha"]["available"] is False
+    assert "matter:2" in _nodes(snapshot)

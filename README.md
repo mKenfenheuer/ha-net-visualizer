@@ -1,13 +1,10 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="custom_components/net_visualizer/brand/dark_logo@2x.png">
-  <img alt="Mesh Network Visualizer" src="custom_components/net_visualizer/brand/logo@2x.png" height="96">
-</picture>
+<img alt="" src="custom_components/net_visualizer/brand/icon@2x.png" height="96">
 
 # Mesh Network Visualizer for Home Assistant
 
-[![HACS validation](https://github.com/mKenfenheuer/ha-net-visualizer/actions/workflows/hacs.yml/badge.svg)](https://github.com/mKenfenheuer/ha-net-visualizer/actions/workflows/hacs.yml)
-[![hassfest](https://github.com/mKenfenheuer/ha-net-visualizer/actions/workflows/hassfest.yml/badge.svg)](https://github.com/mKenfenheuer/ha-net-visualizer/actions/workflows/hassfest.yml)
-[![Tests](https://github.com/mKenfenheuer/ha-net-visualizer/actions/workflows/test.yml/badge.svg)](https://github.com/mKenfenheuer/ha-net-visualizer/actions/workflows/test.yml)
+[![HACS validation](https://github.com/mKenfenheuer/ha-net-visualizer/actions/workflows/hacs.yml/badge.svg?branch=main)](https://github.com/mKenfenheuer/ha-net-visualizer/actions/workflows/hacs.yml)
+[![hassfest](https://github.com/mKenfenheuer/ha-net-visualizer/actions/workflows/hassfest.yml/badge.svg?branch=main)](https://github.com/mKenfenheuer/ha-net-visualizer/actions/workflows/hassfest.yml)
+[![Tests](https://github.com/mKenfenheuer/ha-net-visualizer/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/mKenfenheuer/ha-net-visualizer/actions/workflows/test.yml)
 
 A custom integration that adds a sidebar panel for your Zigbee (ZHA), Thread and Matter networks. The panel draws each network as a tree from Home Assistant down to the last sensor, colours every link by its radio quality and lets you ping single devices from the browser.
 
