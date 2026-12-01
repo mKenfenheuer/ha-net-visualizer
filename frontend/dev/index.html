@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mesh Networks – dev harness</title>
+    <!--
+      Serve the repository root and open /frontend/dev/index.html.
+      Query parameters: ?dark=1  ?lang=de  ?view=infrastructure  ?select=<node id>  ?tab=ping  ?ping=1  ?narrow=1
+    -->
+    <style>
+      html, body { margin: 0; height: 100%; }
+      body {
+        font-family: Roboto, system-ui, sans-serif;
+        --primary-color: #03a9f4;
+        --text-primary-color: #fff;
+        --primary-background-color: #fafafa;
+        --secondary-background-color: #f0f0f0;
+        --card-background-color: #ffffff;
+        --primary-text-color: #212121;
+        --secondary-text-color: #727272;
+        --disabled-text-color: #bdbdbd;
+        --divider-color: rgba(0, 0, 0, 0.12);
+        --app-header-background-color: #fafafa;
+        --app-header-text-color: #212121;
+        --app-header-border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+        --success-color: #43a047;
+        --warning-color: #ffa600;
+        --error-color: #db4437;
+        --info-color: #039be5;
+      }
+      body.dark {
+        --primary-background-color: #111111;
+        --secondary-background-color: #282828;
+        --card-background-color: #1c1c1c;
+        --primary-text-color: #e1e1e1;
+        --secondary-text-color: #9b9b9b;
+        --disabled-text-color: #6f6f6f;
+        --divider-color: rgba(225, 225, 225, 0.12);
+        --app-header-background-color: #111111;
+        --app-header-text-color: #e1e1e1;
+        --app-header-border-bottom: 1px solid rgba(225, 225, 225, 0.12);
+      }
+      net-visualizer-panel { display: block; height: 100vh; }
+    </style>
+  </head>
+  <body>
+    <script type="module">
+      const params = new URLSearchParams(location.search);
+      if (params.get("dark")) document.body.classList.add("dark");
+      const demo = await (await fetch("./demo.json")).json();
+      if (params.get("view")) {
+        localStorage.setItem("net-visualizer-settings", JSON.stringify({ view: params.get("view") }));
+      } else {
+        localStorage.removeItem("net-visualizer-settings");
+      }
+      await import("../../custom_components/net_visualizer/frontend/net-visualizer-panel.js");
+      const entities = {};
+      for (const node of demo.nodes) {
+        if (!node.device_id) continue;
+        const id = `sensor.${node.device_id}_demo`;
+        entities[id] = { entity_id: id, device_id: node.device_id };
+      }
+      const hass = {
+        locale: { language: params.get("lang") ?? "en" },
+        themes: { darkMode: !!params.get("dark") },
+        states: Object.fromEntries(
+          Object.keys(entities).map((id) => [id, { entity_id: id, state: "21.5", attributes: { friendly_name: id } }]),
+        ),
+        entities,
+        async callWS(msg) {
+          await new Promise((r) => setTimeout(r, 50));
+          if (msg.type === "net_visualizer/topology") return demo;
+          if (msg.type === "net_visualizer/ping") {
+            const ok = Math.random() > 0.15;
+            return { success: ok, rtt_ms: 40 + Math.random() * 200, method: "zcl", error: ok ? null : "Timeout", details: null };
+          }
+          if (msg.type === "net_visualizer/node_details") return { node_id: msg.node_id, raw: { demo: true } };
+          return {};
+        },
+      };
+      const panel = document.createElement("net-visualizer-panel");
+      panel.hass = hass;
+      panel.narrow = !!params.get("narrow");
+      panel.panel = { title: "Mesh Networks" };
+      document.body.append(panel);
+      if (params.get("select")) {
+        setTimeout(() => {
+          panel._select(params.get("select"), true);
+          if (params.get("tab")) setTimeout(() => (panel.shadowRoot.querySelector("nv-details").tab = params.get("tab")), 100);
+          if (params.get("ping")) {
+            setTimeout(() => {
+              const details = panel.shadowRoot.querySelector("nv-details");
+              details._pingInterval = 0.5;
+              details._startPing();
+            }, 200);
+          }
+        }, 300);
+      }
+    </script>
+  </body>
+</html>

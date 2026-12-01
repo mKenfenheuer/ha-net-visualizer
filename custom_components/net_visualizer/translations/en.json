@@ -1,0 +1,27 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mesh Network Visualizer",
+        "description": "Adds a sidebar panel that shows the topology of your Zigbee (ZHA), Thread and Matter networks and offers tools to debug single devices."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Already configured. Only a single configuration is possible."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "panel_title": "Sidebar title",
+          "otbr_diagnostics": "Query the OpenThread Border Router for mesh diagnostics"
+        },
+        "data_description": {
+          "panel_title": "Name of the panel in the sidebar.",
+          "otbr_diagnostics": "A deep scan asks every Thread router for its route and child table through the border router REST API. This adds a few seconds of Thread traffic per scan."
+        }
+      }
+    }
+  }
+}

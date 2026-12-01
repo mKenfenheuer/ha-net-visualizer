@@ -1,0 +1,21 @@
+{
+  "name": "net-visualizer-panel",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/main.ts --bundle --format=esm --target=es2021 --minify --legal-comments=none --outfile=../custom_components/net_visualizer/frontend/net-visualizer-panel.js",
+    "watch": "esbuild src/main.ts --bundle --format=esm --target=es2021 --sourcemap --watch --outfile=../custom_components/net_visualizer/frontend/net-visualizer-panel.js",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test --experimental-strip-types test/*.test.ts"
+  },
+  "dependencies": {
+    "@mdi/js": "^7.4.47",
+    "lit": "^3.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.6.0"
+  }
+}

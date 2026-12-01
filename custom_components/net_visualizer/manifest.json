@@ -1,0 +1,15 @@
+{
+  "domain": "net_visualizer",
+  "name": "Mesh Network Visualizer",
+  "after_dependencies": ["matter", "otbr", "thread", "zha", "zeroconf"],
+  "codeowners": ["@mKenfenheuer"],
+  "config_flow": true,
+  "dependencies": ["frontend", "http", "panel_custom", "websocket_api"],
+  "documentation": "https://github.com/mKenfenheuer/ha-net-visualizer",
+  "integration_type": "service",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/mKenfenheuer/ha-net-visualizer/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "0.1.0"
+}

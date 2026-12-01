@@ -1,0 +1,27 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mesh Network Visualizer",
+        "description": "Fügt ein Seitenleisten-Panel hinzu, das die Topologie der Zigbee- (ZHA), Thread- und Matter-Netzwerke zeigt und Werkzeuge zur Fehlersuche an einzelnen Geräten bietet."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Bereits konfiguriert. Nur eine einzige Konfiguration möglich."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "panel_title": "Titel in der Seitenleiste",
+          "otbr_diagnostics": "Mesh-Diagnose über den OpenThread Border Router abfragen"
+        },
+        "data_description": {
+          "panel_title": "Name des Panels in der Seitenleiste.",
+          "otbr_diagnostics": "Ein Tiefenscan fragt über die REST-API des Border Routers bei jedem Thread-Router die Routen- und Kindtabelle ab. Das erzeugt pro Scan einige Sekunden Thread-Verkehr."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,3518 @@
+{
+ "nodes": [
+  {
+   "id": "hub",
+   "name": "Home",
+   "protocol": "hub",
+   "role": "hub",
+   "network": null,
+   "technologies": [],
+   "available": true,
+   "virtual": true,
+   "device_id": null,
+   "manufacturer": null,
+   "model": null,
+   "sw_version": null,
+   "area_id": null,
+   "area_name": null,
+   "icon_hint": null,
+   "lqi": null,
+   "rssi": null,
+   "last_seen": null,
+   "parent": null,
+   "depth": 0,
+   "attrs": {}
+  },
+  {
+   "id": "zigbee:84:18:26:00:00:10:00:00",
+   "name": "Zigbee coordinator",
+   "protocol": "zigbee",
+   "role": "coordinator",
+   "network": "zigbee:a1:b2:c3:d4:e5:f6:07:18",
+   "technologies": [
+    "zigbee"
+   ],
+   "available": true,
+   "virtual": false,
+   "device_id": "z0",
+   "manufacturer": "SONOFF",
+   "model": "Dongle-M",
+   "sw_version": null,
+   "area_id": null,
+   "area_name": null,
+   "icon_hint": null,
+   "lqi": 255,
+   "rssi": 0,
+   "last_seen": null,
+   "parent": "hub",
+   "depth": 1,
+   "attrs": {
+    "ieee": "84:18:26:00:00:10:00:00",
+    "nwk": "0x0000",
+    "device_type": "Coordinator",
+    "power_source": "Mains",
+    "rx_on_when_idle": true,
+    "manufacturer_code": null,
+    "quirk_applied": null,
+    "quirk_class": null,
+    "active_coordinator": true,
+    "neighbor_count": 7,
+    "route_count": 0,
+    "depth_reported": 1
+   }
+  },
+  {
+   "id": "zigbee:84:18:26:00:00:10:00:01",
+   "name": "Ceiling light",
+   "protocol": "zigbee",
+   "role": "router",
+   "network": "zigbee:a1:b2:c3:d4:e5:f6:07:18",
+   "technologies": [
+    "zigbee"
+   ],
+   "available": true,
+   "virtual": false,
+   "device_id": "zr0",
+   "manufacturer": "OSRAM",
+   "model": "Surface Light TW",
+   "sw_version": null,
+   "area_id": null,
+   "area_name": "Living room",
+   "icon_hint": "light",
+   "lqi": 120,
+   "rssi": -70,
+   "last_seen": "2026-12-01T10:20:00",
+   "parent": "zigbee:84:18:26:00:00:10:00:00",
+   "depth": 2,
+   "attrs": {
+    "ieee": "84:18:26:00:00:10:00:01",
+    "nwk": "0x0064",
+    "device_type": "Router",
+    "power_source": "Mains",
+    "rx_on_when_idle": true,
+    "manufacturer_code": null,
+    "quirk_applied": null,
+    "quirk_class": null,
+    "active_coordinator": null,
+    "neighbor_count": 5,
+    "route_count": 0,
+    "depth_reported": 1
+   }
+  },
+  {
+   "id": "zigbee:84:18:26:00:00:10:00:02",
+   "name": "Floor lamp",
+   "protocol": "zigbee",
+   "role": "router",
+   "network": "zigbee:a1:b2:c3:d4:e5:f6:07:18",
+   "technologies": [
+    "zigbee"
+   ],
+   "available": true,
+   "virtual": false,
+   "device_id": "zr1",
+   "manufacturer": "IKEA of Sweden",
+   "model": "TRADFRI bulb",
+   "sw_version": null,
+   "area_id": null,
+   "area_name": "Kitchen",
+   "icon_hint": "light",
+   "lqi": 120,
+   "rssi": -70,
+   "last_seen": "2026-12-01T10:20:00",
+   "parent": "zigbee:84:18:26:00:00:10:00:00",
+   "depth": 2,
+   "attrs": {
+    "ieee": "84:18:26:00:00:10:00:02",
+    "nwk": "0x0065",
+    "device_type": "Router",
+    "power_source": "Mains",
+    "rx_on_when_idle": true,
+    "manufacturer_code": null,
+    "quirk_applied": null,
+    "quirk_class": null,
+    "active_coordinator": null,
+    "neighbor_count": 6,
+    "route_count": 0,
+    "depth_reported": 1
+   }
+  },
+  {
+   "id": "zigbee:84:18:26:00:00:10:00:03",
+   "name": "Plug coffee",
+   "protocol": "zigbee",
+   "role": "router",
+   "network": "zigbee:a1:b2:c3:d4:e5:f6:07:18",
+   "technologies": [
+    "zigbee"
+   ],
+   "available": true,
+   "virtual": false,
+   "device_id": "zr2",
+   "manufacturer": "OSRAM",
+   "model": "Surface Light TW",
+   "sw_version": null,
+   "area_id": null,
+   "area_name": "Bedroom",
+   "icon_hint": "switch",
+   "lqi": 120,
+   "rssi": -70,
+   "last_seen": "2026-12-01T10:20:00",
+   "parent": "zigbee:84:18:26:00:00:10:00:00",
+   "depth": 2,
+   "attrs": {
+    "ieee": "84:18:26:00:00:10:00:03",
+    "nwk": "0x0066",
+    "device_type": "Router",
+    "power_source": "Mains",
+    "rx_on_when_idle": true,
+    "manufacturer_code": null,
+    "quirk_applied": null,
+    "quirk_class": null,
+    "active_coordinator": null,
+    "neighbor_count": 5,
+    "route_count": 0,
+    "depth_reported": 1
+   }
+  },
+  {
+   "id": "zigbee:84:18:26:00:00:10:00:04",
+   "name": "Light strip",
+   "protocol": "zigbee",
+   "role": "router",
+   "network": "zigbee:a1:b2:c3:d4:e5:f6:07:18",
+   "technologies": [
+    "zigbee"
+   ],
+   "available": true,
+   "virtual": false,
+   "device_id": "zr3",
+   "manufacturer": "IKEA of Sweden",
+   "model": "TRADFRI bulb",
+   "sw_version": null,
+   "area_id": null,
+   "area_name": "Office",
+   "icon_hint": "light",
+   "lqi": 120,
+   "rssi": -70,
+   "last_seen": "2026-12-01T10:20:00",
+   "parent": "zigbee:84:18:26:00:00:10:00:02",
+   "depth": 3,
+   "attrs": {
+    "ieee": "84:18:26:00:00:10:00:04",
+    "nwk": "0x0067",
+    "device_type": "Router",
+    "power_source": "Mains",
+    "rx_on_when_idle": true,
+    "manufacturer_code": null,
+    "quirk_applied": null,
+    "quirk_class": null,
+    "active_coordinator": null,
+    "neighbor_count": 4,
+    "route_count": 0,
+    "depth_reported": 1
+   }
+  },
+  {
+   "id": "zigbee:84:18:26:00:00:10:00:05",
+   "name": "Plug TV",
+   "protocol": "zigbee",
+   "role": "router",
+   "network": "zigbee:a1:b2:c3:d4:e5:f6:07:18",
+   "technologies": [
+    "zigbee"
+   ],
+   "available": true,
+   "virtual": false,
+   "device_id": "zr4",
+   "manufacturer": "OSRAM",
+   "model": "Surface Light TW",
+   "sw_version": null,
+   "area_id": null,
+   "area_name": "Hallway",
+   "icon_hint": "switch",
+   "lqi": 120,
+   "rssi": -70,
+   "last_seen": "2026-12-01T10:20:00",
+   "parent": "zigbee:84:18:26:00:00:10:00:03",
+   "depth": 3,
+   "attrs": {
+    "ieee": "84:18:26:00:00:10:00:05",
+    "nwk": "0x0068",
+    "device_type": "Router",
+    "power_source": "Mains",
+    "rx_on_when_idle": true,
+    "manufacturer_code": null,
+    "quirk_applied": null,
+    "quirk_class": null,
+    "active_coordinator": null,
+    "neighbor_count": 3,
+    "route_count": 0,
+    "depth_reported": 1
+   }
+  },
+  {
+   "id": "zigbee:84:18:26:00:00:10:00:06",
+   "name": "Pendant",
+   "protocol": "zigbee",
+   "role": "router",
+   "network": "zigbee:a1:b2:c3:d4:e5:f6:07:18",
+   "technologies": [
+    "zigbee"
+   ],
+   "available": false,
+   "virtual": false,
+   "device_id": "zr5",
+   "manufacturer": "IKEA of Sweden",
+   "model": "TRADFRI bulb",
+   "sw_version": null,
+   "area_id": null,
+   "area_name": "Bathroom",
+   "icon_hint": "light",
+   "lqi": 120,
+   "rssi": -70,
+   "last_seen": "2026-12-01T10:20:00",
+   "parent": "zigbee:84:18:26:00:00:10:00:03",
+   "depth": 3,
+   "attrs": {
+    "ieee": "84:18:26:00:00:10:00:06",
+    "nwk": "0x0069",
+    "device_type": "Router",
+    "power_source": "Mains",
+    "rx_on_when_idle": true,
+    "manufacturer_code": null,
+    "quirk_applied": null,
+    "quirk_class": null,
+    "active_coordinator": null,
+    "neighbor_count": 2,
+    "route_count": 0,
+    "depth_reported": 1
+   }
+  },
+  {
+   "id": "zigbee:84:18:26:00:00:10:00:14",
+   "name": "Temperature Living room",
+   "protocol": "zigbee",
+   "role": "sleepy_end_device",
+   "network": "zigbee:a1:b2:c3:d4:e5:f6:07:18",
+   "technologies": [
+    "zigbee"
+   ],
+   "available": true,
+   "virtual": false,
+   "device_id": "zs0",
+   "manufacturer": "Aqara",
+   "model": "MCCGQ11LM",
+   "sw_version": null,
+   "area_id": null,
+   "area_name": "Living room",
+   "icon_hint": "sensor.temperature",
+   "lqi": 180,
+   "rssi": -60,
+   "last_seen": "2026-12-01T10:24:02",
+   "parent": "zigbee:84:18:26:00:00:10:00:00",
+   "depth": 2,
+   "attrs": {
+    "ieee": "84:18:26:00:00:10:00:14",
+    "nwk": "0x012C",
+    "device_type": "EndDevice",
+    "power_source": "Battery or Unknown",
+    "rx_on_when_idle": false,
+    "manufacturer_code": null,
+    "quirk_applied": null,
+    "quirk_class": null,
+    "active_coordinator": null,
+    "neighbor_count": 0,
+    "route_count": 0,
+    "depth_reported": 1
+   }
+  },
+  {
+   "id": "zigbee:84:18:26:00:00:10:00:15",
+   "name": "Door Kitchen",
+   "protocol": "zigbee",
+   "role": "sleepy_end_device",
+   "network": "zigbee:a1:b2:c3:d4:e5:f6:07:18",
+   "technologies": [
+    "zigbee"
+   ],
+   "available": true,
+   "virtual": false,
+   "device_id": "zs1",
+   "manufacturer": "SONOFF",
+   "model": "SNZB-02LD",
+   "sw_version": null,
+   "area_id": null,
+   "area_name": "Kitchen",
+   "icon_hint": "binary_sensor.door",
+   "lqi": 180,
+   "rssi": -60,
+   "last_seen": "2026-12-01T10:24:02",
+   "parent": "zigbee:84:18:26:00:00:10:00:00",
+   "depth": 2,
+   "attrs": {
+    "ieee": "84:18:26:00:00:10:00:15",
+    "nwk": "0x012D",
+    "device_type": "EndDevice",
+    "power_source": "Battery or Unknown",
+    "rx_on_when_idle": false,
+    "manufacturer_code": null,
+    "quirk_applied": null,
+    "quirk_class": null,
+    "active_coordinator": null,
+    "neighbor_count": 0,
+    "route_count": 0,
+    "depth_reported": 1
+   }
+  },
+  {
+   "id": "zigbee:84:18:26:00:00:10:00:16",
+   "name": "Motion Bedroom",
+   "protocol": "zigbee",
+   "role": "sleepy_end_device",
+   "network": "zigbee:a1:b2:c3:d4:e5:f6:07:18",
+   "technologies": [
+    "zigbee"
+   ],
+   "available": true,
+   "virtual": false,
+   "device_id": "zs2",
+   "manufacturer": "SONOFF",
+   "model": "SNZB-02LD",
+   "sw_version": null,
+   "area_id": null,
+   "area_name": "Bedroom",
+   "icon_hint": "binary_sensor.motion",
+   "lqi": 180,
+   "rssi": -60,
+   "last_seen": "2026-12-01T10:24:02",
+   "parent": "zigbee:84:18:26:00:00:10:00:00",
+   "depth": 2,
+   "attrs": {
+    "ieee": "84:18:26:00:00:10:00:16",
+    "nwk": "0x012E",
+    "device_type": "EndDevice",
+    "power_source": "Battery or Unknown",
+    "rx_on_when_idle": false,
+    "manufacturer_code": null,
+    "quirk_applied": null,
+    "quirk_class": null,
+    "active_coordinator": null,
+    "neighbor_count": 0,
+    "route_count": 0,
+    "depth_reported": 1
+   }
+  },
+  {
+   "id": "zigbee:84:18:26:00:00:10:00:17",
+   "name": "Window Office",
+   "protocol": "zigbee",
+   "role": "sleepy_end_device",
+   "network": "zigbee:a1:b2:c3:d4:e5:f6:07:18",
+   "technologies": [
+    "zigbee"
+   ],
+   "available": true,
+   "virtual": false,
+   "device_id": "zs3",
+   "manufacturer": "Aqara",
+   "model": "MCCGQ11LM",
+   "sw_version": null,
+   "area_id": null,
+   "area_name": "Office",
+   "icon_hint": "binary_sensor.window",
+   "lqi": 180,
+   "rssi": -60,
+   "last_seen": "2026-12-01T10:24:02",
+   "parent": "zigbee:84:18:26:00:00:10:00:04",
+   "depth": 4,
+   "attrs": {
+    "ieee": "84:18:26:00:00:10:00:17",
+    "nwk": "0x012F",
+    "device_type": "EndDevice",
+    "power_source": "Battery or Unknown",
+    "rx_on_when_idle": false,
+    "manufacturer_code": null,
+    "quirk_applied": null,
+    "quirk_class": null,
+    "active_coordinator": null,
+    "neighbor_count": 0,
+    "route_count": 0,
+    "depth_reported": 1
+   }
+  },
+  {
+   "id": "zigbee:84:18:26:00:00:10:00:18",
+   "name": "Temperature Hallway",
+   "protocol": "zigbee",
+   "role": "sleepy_end_device",
+   "network": "zigbee:a1:b2:c3:d4:e5:f6:07:18",
+   "technologies": [
+    "zigbee"
+   ],
+   "available": true,
+   "virtual": false,
+   "device_id": "zs4",
+   "manufacturer": "SONOFF",
+   "model": "SNZB-02LD",
+   "sw_version": null,
+   "area_id": null,
+   "area_name": "Hallway",
+   "icon_hint": "sensor.temperature",
+   "lqi": 180,
+   "rssi": -60,
+   "last_seen": "2026-12-01T10:24:02",
+   "parent": "zigbee:84:18:26:00:00:10:00:05",
+   "depth": 4,
+   "attrs": {
+    "ieee": "84:18:26:00:00:10:00:18",
+    "nwk": "0x0130",
+    "device_type": "EndDevice",
+    "power_source": "Battery or Unknown",
+    "rx_on_when_idle": false,
+    "manufacturer_code": null,
+    "quirk_applied": null,
+    "quirk_class": null,
+    "active_coordinator": null,
+    "neighbor_count": 0,
+    "route_count": 0,
+    "depth_reported": 1
+   }
+  },
+  {
+   "id": "zigbee:84:18:26:00:00:10:00:19",
+   "name": "Door Bathroom",
+   "protocol": "zigbee",
+   "role": "sleepy_end_device",
+   "network": "zigbee:a1:b2:c3:d4:e5:f6:07:18",
+   "technologies": [
+    "zigbee"
+   ],
+   "available": true,
+   "virtual": false,
+   "device_id": "zs5",
+   "manufacturer": "SONOFF",
+   "model": "SNZB-02LD",
+   "sw_version": null,
+   "area_id": null,
+   "area_name": "Bathroom",
+   "icon_hint": "binary_sensor.door",
+   "lqi": 180,
+   "rssi": -60,
+   "last_seen": "2026-12-01T10:24:02",
+   "parent": "zigbee:84:18:26:00:00:10:00:06",
+   "depth": 4,
+   "attrs": {
+    "ieee": "84:18:26:00:00:10:00:19",
+    "nwk": "0x0131",
+    "device_type": "EndDevice",
+    "power_source": "Battery or Unknown",
+    "rx_on_when_idle": false,
+    "manufacturer_code": null,
+    "quirk_applied": null,
+    "quirk_class": null,
+    "active_coordinator": null,
+    "neighbor_count": 0,
+    "route_count": 0,
+    "depth_reported": 1
+   }
+  },
+  {
+   "id": "zigbee:84:18:26:00:00:10:00:1a",
+   "name": "Motion Garden",
+   "protocol": "zigbee",
+   "role": "sleepy_end_device",
+   "network": "zigbee:a1:b2:c3:d4:e5:f6:07:18",
+   "technologies": [
+    "zigbee"
+   ],
+   "available": true,
+   "virtual": false,
+   "device_id": "zs6",
+   "manufacturer": "Aqara",
+   "model": "MCCGQ11LM",
+   "sw_version": null,
+   "area_id": null,
+   "area_name": "Garden",
+   "icon_hint": "binary_sensor.motion",
+   "lqi": 180,
+   "rssi": -60,
+   "last_seen": "2026-12-01T10:24:02",
+   "parent": "zigbee:84:18:26:00:00:10:00:01",
+   "depth": 3,
+   "attrs": {
+    "ieee": "84:18:26:00:00:10:00:1a",
+    "nwk": "0x0132",
+    "device_type": "EndDevice",
+    "power_source": "Battery or Unknown",
+    "rx_on_when_idle": false,
+    "manufacturer_code": null,
+    "quirk_applied": null,
+    "quirk_class": null,
+    "active_coordinator": null,
+    "neighbor_count": 0,
+    "route_count": 0,
+    "depth_reported": 1
+   }
+  },
+  {
+   "id": "zigbee:84:18:26:00:00:10:00:1b",
+   "name": "Window Living room",
+   "protocol": "zigbee",
+   "role": "sleepy_end_device",
+   "network": "zigbee:a1:b2:c3:d4:e5:f6:07:18",
+   "technologies": [
+    "zigbee"
+   ],
+   "available": false,
+   "virtual": false,
+   "device_id": "zs7",
+   "manufacturer": "SONOFF",
+   "model": "SNZB-02LD",
+   "sw_version": null,
+   "area_id": null,
+   "area_name": "Living room",
+   "icon_hint": "binary_sensor.window",
+   "lqi": 180,
+   "rssi": -60,
+   "last_seen": "2026-12-01T10:24:02",
+   "parent": "zigbee:84:18:26:00:00:10:00:02",
+   "depth": 3,
+   "attrs": {
+    "ieee": "84:18:26:00:00:10:00:1b",
+    "nwk": "0x0133",
+    "device_type": "EndDevice",
+    "power_source": "Battery or Unknown",
+    "rx_on_when_idle": false,
+    "manufacturer_code": null,
+    "quirk_applied": null,
+    "quirk_class": null,
+    "active_coordinator": null,
+    "neighbor_count": 0,
+    "route_count": 0,
+    "depth_reported": 1
+   }
+  },
+  {
+   "id": "zigbee:84:18:26:00:00:10:00:1c",
+   "name": "Temperature Kitchen",
+   "protocol": "zigbee",
+   "role": "sleepy_end_device",
+   "network": "zigbee:a1:b2:c3:d4:e5:f6:07:18",
+   "technologies": [
+    "zigbee"
+   ],
+   "available": true,
+   "virtual": false,
+   "device_id": "zs8",
+   "manufacturer": "SONOFF",
+   "model": "SNZB-02LD",
+   "sw_version": null,
+   "area_id": null,
+   "area_name": "Kitchen",
+   "icon_hint": "sensor.temperature",
+   "lqi": 180,
+   "rssi": -60,
+   "last_seen": "2026-12-01T10:24:02",
+   "parent": "zigbee:84:18:26:00:00:10:00:03",
+   "depth": 3,
+   "attrs": {
+    "ieee": "84:18:26:00:00:10:00:1c",
+    "nwk": "0x0134",
+    "device_type": "EndDevice",
+    "power_source": "Battery or Unknown",
+    "rx_on_when_idle": false,
+    "manufacturer_code": null,
+    "quirk_applied": null,
+    "quirk_class": null,
+    "active_coordinator": null,
+    "neighbor_count": 0,
+    "route_count": 0,
+    "depth_reported": 1
+   }
+  },
+  {
+   "id": "zigbee:84:18:26:00:00:10:00:1d",
+   "name": "Door Bedroom",
+   "protocol": "zigbee",
+   "role": "sleepy_end_device",
+   "network": "zigbee:a1:b2:c3:d4:e5:f6:07:18",
+   "technologies": [
+    "zigbee"
+   ],
+   "available": true,
+   "virtual": false,
+   "device_id": "zs9",
+   "manufacturer": "Aqara",
+   "model": "MCCGQ11LM",
+   "sw_version": null,
+   "area_id": null,
+   "area_name": "Bedroom",
+   "icon_hint": "binary_sensor.door",
+   "lqi": 180,
+   "rssi": -60,
+   "last_seen": "2026-12-01T10:24:02",
+   "parent": "zigbee:84:18:26:00:00:10:00:04",
+   "depth": 4,
+   "attrs": {
+    "ieee": "84:18:26:00:00:10:00:1d",
+    "nwk": "0x0135",
+    "device_type": "EndDevice",
+    "power_source": "Battery or Unknown",
+    "rx_on_when_idle": false,
+    "manufacturer_code": null,
+    "quirk_applied": null,
+    "quirk_class": null,
+    "active_coordinator": null,
+    "neighbor_count": 0,
+    "route_count": 0,
+    "depth_reported": 1
+   }
+  },
+  {
+   "id": "zigbee:84:18:26:00:00:10:00:1e",
+   "name": "Motion Office",
+   "protocol": "zigbee",
+   "role": "sleepy_end_device",
+   "network": "zigbee:a1:b2:c3:d4:e5:f6:07:18",
+   "technologies": [
+    "zigbee"
+   ],
+   "available": true,
+   "virtual": false,
+   "device_id": "zs10",
+   "manufacturer": "SONOFF",
+   "model": "SNZB-02LD",
+   "sw_version": null,
+   "area_id": null,
+   "area_name": "Office",
+   "icon_hint": "binary_sensor.motion",
+   "lqi": 180,
+   "rssi": -60,
+   "last_seen": "2026-12-01T10:24:02",
+   "parent": "zigbee:84:18:26:00:00:10:00:05",
+   "depth": 4,
+   "attrs": {
+    "ieee": "84:18:26:00:00:10:00:1e",
+    "nwk": "0x0136",
+    "device_type": "EndDevice",
+    "power_source": "Battery or Unknown",
+    "rx_on_when_idle": false,
+    "manufacturer_code": null,
+    "quirk_applied": null,
+    "quirk_class": null,
+    "active_coordinator": null,
+    "neighbor_count": 0,
+    "route_count": 0,
+    "depth_reported": 1
+   }
+  },
+  {
+   "id": "zigbee:84:18:26:00:00:10:00:1f",
+   "name": "Window Hallway",
+   "protocol": "zigbee",
+   "role": "sleepy_end_device",
+   "network": "zigbee:a1:b2:c3:d4:e5:f6:07:18",
+   "technologies": [
+    "zigbee"
+   ],
+   "available": true,
+   "virtual": false,
+   "device_id": "zs11",
+   "manufacturer": "SONOFF",
+   "model": "SNZB-02LD",
+   "sw_version": null,
+   "area_id": null,
+   "area_name": "Hallway",
+   "icon_hint": "binary_sensor.window",
+   "lqi": 180,
+   "rssi": -60,
+   "last_seen": "2026-12-01T10:24:02",
+   "parent": "zigbee:84:18:26:00:00:10:00:06",
+   "depth": 4,
+   "attrs": {
+    "ieee": "84:18:26:00:00:10:00:1f",
+    "nwk": "0x0137",
+    "device_type": "EndDevice",
+    "power_source": "Battery or Unknown",
+    "rx_on_when_idle": false,
+    "manufacturer_code": null,
+    "quirk_applied": null,
+    "quirk_class": null,
+    "active_coordinator": null,
+    "neighbor_count": 0,
+    "route_count": 0,
+    "depth_reported": 1
+   }
+  },
+  {
+   "id": "zigbee:00:11:22:33:44:55:66:77",
+   "name": "Unknown device 55:66:77",
+   "protocol": "zigbee",
+   "role": "router",
+   "network": "zigbee:a1:b2:c3:d4:e5:f6:07:18",
+   "technologies": [
+    "zigbee"
+   ],
+   "available": null,
+   "virtual": false,
+   "device_id": null,
+   "manufacturer": null,
+   "model": null,
+   "sw_version": null,
+   "area_id": null,
+   "area_name": null,
+   "icon_hint": null,
+   "lqi": null,
+   "rssi": null,
+   "last_seen": null,
+   "parent": "zigbee:84:18:26:00:00:10:00:00",
+   "depth": 2,
+   "attrs": {
+    "ieee": "00:11:22:33:44:55:66:77",
+    "nwk": "0x1234",
+    "device_type": "Router",
+    "unknown_to_zha": true,
+    "reported_by": "zigbee:84:18:26:00:00:10:00:00",
+    "depth_reported": 1
+   }
+  },
+  {
+   "id": "matter:1",
+   "name": "Dubbelkisel Living room",
+   "protocol": "thread",
+   "role": "router",
+   "network": "threadnet:9f3a1c22b4d05e61",
+   "technologies": [
+    "matter",
+    "thread"
+   ],
+   "available": true,
+   "virtual": false,
+   "device_id": "m1",
+   "manufacturer": "IKEA of Sweden",
+   "model": "DUBBELKISEL 30W",
+   "sw_version": "1.1.4",
+   "area_id": null,
+   "area_name": "Living room",
+   "icon_hint": "light",
+   "lqi": null,
+   "rssi": null,
+   "last_seen": null,
+   "parent": "thread:3e1f00aa12bc907b",
+   "depth": 3,
+   "attrs": {
+    "matter": {
+     "node_id": 1,
+     "is_bridge": false,
+     "vendor_name": "IKEA of Sweden",
+     "vendor_id": 4476,
+     "product_name": "DUBBELKISEL 30W",
+     "product_id": 32768,
+     "software_version": "1.1.4",
+     "reboot_count": 1,
+     "uptime": 2218651,
+     "boot_reason": "power_on_reboot",
+     "interfaces": [
+      {
+       "name": "ot0",
+       "operational": true,
+       "type": "thread",
+       "hardware_address": "1a:2b:3c:4d:5e:6f:00:01",
+       "ip_addresses": [
+        "fd11:2233:4455:1:1a2b:3c4d:5e6f:1"
+       ]
+      }
+     ],
+     "ip_addresses": [
+      "fd11:2233:4455:1:1a2b:3c4d:5e6f:1"
+     ],
+     "transport": "thread"
+    },
+    "thread": {
+     "ext_address": "1a2b3c4d5e6f0001",
+     "rloc16": null,
+     "role": "router",
+     "role_raw": 5,
+     "channel": 15,
+     "network_name": "ha-thread-1a2b",
+     "pan_id": "0x1A2B",
+     "ext_pan_id": "9f3a1c22b4d05e61",
+     "partition_id": 1234,
+     "leader_router_id": null,
+     "active_faults": []
+    },
+    "ext_address": "1a2b3c4d5e6f0001",
+    "rloc16": "0x0000"
+   }
+  },
+  {
+   "id": "matter:2",
+   "name": "Tapp Kitchen",
+   "protocol": "thread",
+   "role": "router",
+   "network": "threadnet:9f3a1c22b4d05e61",
+   "technologies": [
+    "matter",
+    "thread"
+   ],
+   "available": true,
+   "virtual": false,
+   "device_id": "m2",
+   "manufacturer": "IKEA of Sweden",
+   "model": "TAPP plug",
+   "sw_version": "1.1.4",
+   "area_id": null,
+   "area_name": "Kitchen",
+   "icon_hint": "switch",
+   "lqi": null,
+   "rssi": null,
+   "last_seen": null,
+   "parent": "thread:3e1f00aa12bc907b",
+   "depth": 3,
+   "attrs": {
+    "matter": {
+     "node_id": 2,
+     "is_bridge": false,
+     "vendor_name": "IKEA of Sweden",
+     "vendor_id": 4476,
+     "product_name": "TAPP plug",
+     "product_id": 32769,
+     "software_version": "1.1.4",
+     "reboot_count": 10,
+     "uptime": 385325,
+     "boot_reason": "power_on_reboot",
+     "interfaces": [
+      {
+       "name": "ot0",
+       "operational": true,
+       "type": "thread",
+       "hardware_address": "1a:2b:3c:4d:5e:6f:00:02",
+       "ip_addresses": [
+        "fd11:2233:4455:1:1a2b:3c4d:5e6f:2"
+       ]
+      }
+     ],
+     "ip_addresses": [
+      "fd11:2233:4455:1:1a2b:3c4d:5e6f:2"
+     ],
+     "transport": "thread"
+    },
+    "thread": {
+     "ext_address": "1a2b3c4d5e6f0002",
+     "rloc16": null,
+     "role": "router",
+     "role_raw": 5,
+     "channel": 15,
+     "network_name": "ha-thread-1a2b",
+     "pan_id": "0x1A2B",
+     "ext_pan_id": "9f3a1c22b4d05e61",
+     "partition_id": 1234,
+     "leader_router_id": null,
+     "active_faults": []
+    },
+    "ext_address": "1a2b3c4d5e6f0002",
+    "rloc16": "0x0000"
+   }
+  },
+  {
+   "id": "matter:3",
+   "name": "Nanoleaf Bedroom",
+   "protocol": "thread",
+   "role": "router",
+   "network": "threadnet:9f3a1c22b4d05e61",
+   "technologies": [
+    "matter",
+    "thread"
+   ],
+   "available": true,
+   "virtual": false,
+   "device_id": "m3",
+   "manufacturer": "IKEA of Sweden",
+   "model": "Nanoleaf Essentials",
+   "sw_version": "1.1.4",
+   "area_id": null,
+   "area_name": "Bedroom",
+   "icon_hint": "light",
+   "lqi": null,
+   "rssi": null,
+   "last_seen": null,
+   "parent": "thread:3e1f00aa12bc907b",
+   "depth": 3,
+   "attrs": {
+    "matter": {
+     "node_id": 3,
+     "is_bridge": false,
+     "vendor_name": "IKEA of Sweden",
+     "vendor_id": 4476,
+     "product_name": "Nanoleaf Essentials",
+     "product_id": 32770,
+     "software_version": "1.1.4",
+     "reboot_count": 23,
+     "uptime": 1098796,
+     "boot_reason": "power_on_reboot",
+     "interfaces": [
+      {
+       "name": "ot0",
+       "operational": true,
+       "type": "thread",
+       "hardware_address": "1a:2b:3c:4d:5e:6f:00:03",
+       "ip_addresses": [
+        "fd11:2233:4455:1:1a2b:3c4d:5e6f:3"
+       ]
+      }
+     ],
+     "ip_addresses": [
+      "fd11:2233:4455:1:1a2b:3c4d:5e6f:3"
+     ],
+     "transport": "thread"
+    },
+    "thread": {
+     "ext_address": "1a2b3c4d5e6f0003",
+     "rloc16": null,
+     "role": "router",
+     "role_raw": 5,
+     "channel": 15,
+     "network_name": "ha-thread-1a2b",
+     "pan_id": "0x1A2B",
+     "ext_pan_id": "9f3a1c22b4d05e61",
+     "partition_id": 1234,
+     "leader_router_id": null,
+     "active_faults": []
+    },
+    "ext_address": "1a2b3c4d5e6f0003",
+    "rloc16": "0x0000"
+   }
+  },
+  {
+   "id": "matter:4",
+   "name": "Dubbelkisel Office",
+   "protocol": "thread",
+   "role": "router",
+   "network": "threadnet:9f3a1c22b4d05e61",
+   "technologies": [
+    "matter",
+    "thread"
+   ],
+   "available": true,
+   "virtual": false,
+   "device_id": "m4",
+   "manufacturer": "IKEA of Sweden",
+   "model": "DUBBELKISEL 30W",
+   "sw_version": "1.1.4",
+   "area_id": null,
+   "area_name": "Office",
+   "icon_hint": "light",
+   "lqi": null,
+   "rssi": null,
+   "last_seen": null,
+   "parent": "matter:2",
+   "depth": 4,
+   "attrs": {
+    "matter": {
+     "node_id": 4,
+     "is_bridge": false,
+     "vendor_name": "IKEA of Sweden",
+     "vendor_id": 4476,
+     "product_name": "DUBBELKISEL 30W",
+     "product_id": 32771,
+     "software_version": "1.1.4",
+     "reboot_count": 17,
+     "uptime": 1541650,
+     "boot_reason": "power_on_reboot",
+     "interfaces": [
+      {
+       "name": "ot0",
+       "operational": true,
+       "type": "thread",
+       "hardware_address": "1a:2b:3c:4d:5e:6f:00:04",
+       "ip_addresses": [
+        "fd11:2233:4455:1:1a2b:3c4d:5e6f:4"
+       ]
+      }
+     ],
+     "ip_addresses": [
+      "fd11:2233:4455:1:1a2b:3c4d:5e6f:4"
+     ],
+     "transport": "thread"
+    },
+    "thread": {
+     "ext_address": "1a2b3c4d5e6f0004",
+     "rloc16": null,
+     "role": "router",
+     "role_raw": 5,
+     "channel": 15,
+     "network_name": "ha-thread-1a2b",
+     "pan_id": "0x1A2B",
+     "ext_pan_id": "9f3a1c22b4d05e61",
+     "partition_id": 1234,
+     "leader_router_id": null,
+     "active_faults": []
+    },
+    "ext_address": "1a2b3c4d5e6f0004",
+    "rloc16": "0x0000"
+   }
+  },
+  {
+   "id": "matter:5",
+   "name": "Tapp Hallway",
+   "protocol": "thread",
+   "role": "router",
+   "network": "threadnet:9f3a1c22b4d05e61",
+   "technologies": [
+    "matter",
+    "thread"
+   ],
+   "available": true,
+   "virtual": false,
+   "device_id": "m5",
+   "manufacturer": "IKEA of Sweden",
+   "model": "TAPP plug",
+   "sw_version": "1.1.4",
+   "area_id": null,
+   "area_name": "Hallway",
+   "icon_hint": "switch",
+   "lqi": null,
+   "rssi": null,
+   "last_seen": null,
+   "parent": "matter:1",
+   "depth": 4,
+   "attrs": {
+    "matter": {
+     "node_id": 5,
+     "is_bridge": false,
+     "vendor_name": "IKEA of Sweden",
+     "vendor_id": 4476,
+     "product_name": "TAPP plug",
+     "product_id": 32772,
+     "software_version": "1.1.4",
+     "reboot_count": 30,
+     "uptime": 704225,
+     "boot_reason": "power_on_reboot",
+     "interfaces": [
+      {
+       "name": "ot0",
+       "operational": true,
+       "type": "thread",
+       "hardware_address": "1a:2b:3c:4d:5e:6f:00:05",
+       "ip_addresses": [
+        "fd11:2233:4455:1:1a2b:3c4d:5e6f:5"
+       ]
+      }
+     ],
+     "ip_addresses": [
+      "fd11:2233:4455:1:1a2b:3c4d:5e6f:5"
+     ],
+     "transport": "thread"
+    },
+    "thread": {
+     "ext_address": "1a2b3c4d5e6f0005",
+     "rloc16": null,
+     "role": "router",
+     "role_raw": 5,
+     "channel": 15,
+     "network_name": "ha-thread-1a2b",
+     "pan_id": "0x1A2B",
+     "ext_pan_id": "9f3a1c22b4d05e61",
+     "partition_id": 1234,
+     "leader_router_id": null,
+     "active_faults": []
+    },
+    "ext_address": "1a2b3c4d5e6f0005",
+    "rloc16": "0x0000"
+   }
+  },
+  {
+   "id": "matter:6",
+   "name": "Nanoleaf Bathroom",
+   "protocol": "thread",
+   "role": "router",
+   "network": "threadnet:9f3a1c22b4d05e61",
+   "technologies": [
+    "matter",
+    "thread"
+   ],
+   "available": true,
+   "virtual": false,
+   "device_id": "m6",
+   "manufacturer": "IKEA of Sweden",
+   "model": "Nanoleaf Essentials",
+   "sw_version": "1.1.4",
+   "area_id": null,
+   "area_name": "Bathroom",
+   "icon_hint": "light",
+   "lqi": null,
+   "rssi": null,
+   "last_seen": null,
+   "parent": "matter:1",
+   "depth": 4,
+   "attrs": {
+    "matter": {
+     "node_id": 6,
+     "is_bridge": false,
+     "vendor_name": "IKEA of Sweden",
+     "vendor_id": 4476,
+     "product_name": "Nanoleaf Essentials",
+     "product_id": 32773,
+     "software_version": "1.1.4",
+     "reboot_count": 12,
+     "uptime": 938060,
+     "boot_reason": "power_on_reboot",
+     "interfaces": [
+      {
+       "name": "ot0",
+       "operational": true,
+       "type": "thread",
+       "hardware_address": "1a:2b:3c:4d:5e:6f:00:06",
+       "ip_addresses": [
+        "fd11:2233:4455:1:1a2b:3c4d:5e6f:6"
+       ]
+      }
+     ],
+     "ip_addresses": [
+      "fd11:2233:4455:1:1a2b:3c4d:5e6f:6"
+     ],
+     "transport": "thread"
+    },
+    "thread": {
+     "ext_address": "1a2b3c4d5e6f0006",
+     "rloc16": null,
+     "role": "router",
+     "role_raw": 5,
+     "channel": 15,
+     "network_name": "ha-thread-1a2b",
+     "pan_id": "0x1A2B",
+     "ext_pan_id": "9f3a1c22b4d05e61",
+     "partition_id": 1234,
+     "leader_router_id": null,
+     "active_faults": []
+    },
+    "ext_address": "1a2b3c4d5e6f0006",
+    "rloc16": "0x0000"
+   }
+  },
+  {
+   "id": "matter:7",
+   "name": "Alpstuga Garden",
+   "protocol": "thread",
+   "role": "sleepy_end_device",
+   "network": "threadnet:9f3a1c22b4d05e61",
+   "technologies": [
+    "matter",
+    "thread"
+   ],
+   "available": true,
+   "virtual": false,
+   "device_id": "m7",
+   "manufacturer": "IKEA of Sweden",
+   "model": "ALPSTUGA air quality monitor",
+   "sw_version": "1.1.4",
+   "area_id": null,
+   "area_name": "Garden",
+   "icon_hint": "sensor.carbon_dioxide",
+   "lqi": null,
+   "rssi": null,
+   "last_seen": null,
+   "parent": "matter:1",
+   "depth": 4,
+   "attrs": {
+    "matter": {
+     "node_id": 7,
+     "is_bridge": false,
+     "vendor_name": "IKEA of Sweden",
+     "vendor_id": 4476,
+     "product_name": "ALPSTUGA air quality monitor",
+     "product_id": 32774,
+     "software_version": "1.1.4",
+     "reboot_count": 18,
+     "uptime": 2275097,
+     "boot_reason": "power_on_reboot",
+     "interfaces": [
+      {
+       "name": "ot0",
+       "operational": true,
+       "type": "thread",
+       "hardware_address": "1a:2b:3c:4d:5e:6f:00:14",
+       "ip_addresses": [
+        "fd11:2233:4455:1:1a2b:3c4d:5e6f:14"
+       ]
+      }
+     ],
+     "ip_addresses": [
+      "fd11:2233:4455:1:1a2b:3c4d:5e6f:14"
+     ],
+     "transport": "thread"
+    },
+    "thread": {
+     "ext_address": "1a2b3c4d5e6f0014",
+     "rloc16": null,
+     "role": "sleepy_end_device",
+     "role_raw": 2,
+     "channel": 15,
+     "network_name": "ha-thread-1a2b",
+     "pan_id": "0x1A2B",
+     "ext_pan_id": "9f3a1c22b4d05e61",
+     "partition_id": 1234,
+     "leader_router_id": null,
+     "active_faults": []
+    },
+    "ext_address": "1a2b3c4d5e6f0014",
+    "rloc16": "0x0000"
+   }
+  },
+  {
+   "id": "matter:8",
+   "name": "Myggbett Living room",
+   "protocol": "thread",
+   "role": "sleepy_end_device",
+   "network": "threadnet:9f3a1c22b4d05e61",
+   "technologies": [
+    "matter",
+    "thread"
+   ],
+   "available": true,
+   "virtual": false,
+   "device_id": "m8",
+   "manufacturer": "IKEA of Sweden",
+   "model": "MYGGBETT door/window sensor",
+   "sw_version": "1.1.4",
+   "area_id": null,
+   "area_name": "Living room",
+   "icon_hint": "binary_sensor.door",
+   "lqi": null,
+   "rssi": null,
+   "last_seen": null,
+   "parent": "matter:2",
+   "depth": 4,
+   "attrs": {
+    "matter": {
+     "node_id": 8,
+     "is_bridge": false,
+     "vendor_name": "IKEA of Sweden",
+     "vendor_id": 4476,
+     "product_name": "MYGGBETT door/window sensor",
+     "product_id": 32775,
+     "software_version": "1.1.4",
+     "reboot_count": 25,
+     "uptime": 2112064,
+     "boot_reason": "power_on_reboot",
+     "interfaces": [
+      {
+       "name": "ot0",
+       "operational": true,
+       "type": "thread",
+       "hardware_address": "1a:2b:3c:4d:5e:6f:00:15",
+       "ip_addresses": [
+        "fd11:2233:4455:1:1a2b:3c4d:5e6f:15"
+       ]
+      }
+     ],
+     "ip_addresses": [
+      "fd11:2233:4455:1:1a2b:3c4d:5e6f:15"
+     ],
+     "transport": "thread"
+    },
+    "thread": {
+     "ext_address": "1a2b3c4d5e6f0015",
+     "rloc16": null,
+     "role": "sleepy_end_device",
+     "role_raw": 2,
+     "channel": 15,
+     "network_name": "ha-thread-1a2b",
+     "pan_id": "0x1A2B",
+     "ext_pan_id": "9f3a1c22b4d05e61",
+     "partition_id": 1234,
+     "leader_router_id": null,
+     "active_faults": []
+    },
+    "ext_address": "1a2b3c4d5e6f0015",
+    "rloc16": "0x0000"
+   }
+  },
+  {
+   "id": "matter:9",
+   "name": "Alpstuga Kitchen",
+   "protocol": "thread",
+   "role": "sleepy_end_device",
+   "network": "threadnet:9f3a1c22b4d05e61",
+   "technologies": [
+    "matter",
+    "thread"
+   ],
+   "available": true,
+   "virtual": false,
+   "device_id": "m9",
+   "manufacturer": "IKEA of Sweden",
+   "model": "ALPSTUGA air quality monitor",
+   "sw_version": "1.1.4",
+   "area_id": null,
+   "area_name": "Kitchen",
+   "icon_hint": "sensor.carbon_dioxide",
+   "lqi": null,
+   "rssi": null,
+   "last_seen": null,
+   "parent": "matter:3",
+   "depth": 4,
+   "attrs": {
+    "matter": {
+     "node_id": 9,
+     "is_bridge": false,
+     "vendor_name": "IKEA of Sweden",
+     "vendor_id": 4476,
+     "product_name": "ALPSTUGA air quality monitor",
+     "product_id": 32776,
+     "software_version": "1.1.4",
+     "reboot_count": 11,
+     "uptime": 939104,
+     "boot_reason": "power_on_reboot",
+     "interfaces": [
+      {
+       "name": "ot0",
+       "operational": true,
+       "type": "thread",
+       "hardware_address": "1a:2b:3c:4d:5e:6f:00:16",
+       "ip_addresses": [
+        "fd11:2233:4455:1:1a2b:3c4d:5e6f:16"
+       ]
+      }
+     ],
+     "ip_addresses": [
+      "fd11:2233:4455:1:1a2b:3c4d:5e6f:16"
+     ],
+     "transport": "thread"
+    },
+    "thread": {
+     "ext_address": "1a2b3c4d5e6f0016",
+     "rloc16": null,
+     "role": "sleepy_end_device",
+     "role_raw": 2,
+     "channel": 15,
+     "network_name": "ha-thread-1a2b",
+     "pan_id": "0x1A2B",
+     "ext_pan_id": "9f3a1c22b4d05e61",
+     "partition_id": 1234,
+     "leader_router_id": null,
+     "active_faults": []
+    },
+    "ext_address": "1a2b3c4d5e6f0016",
+    "rloc16": "0x0000"
+   }
+  },
+  {
+   "id": "matter:10",
+   "name": "Myggbett Bedroom",
+   "protocol": "thread",
+   "role": "sleepy_end_device",
+   "network": "threadnet:9f3a1c22b4d05e61",
+   "technologies": [
+    "matter",
+    "thread"
+   ],
+   "available": true,
+   "virtual": false,
+   "device_id": "m10",
+   "manufacturer": "IKEA of Sweden",
+   "model": "MYGGBETT door/window sensor",
+   "sw_version": "1.1.4",
+   "area_id": null,
+   "area_name": "Bedroom",
+   "icon_hint": "binary_sensor.door",
+   "lqi": null,
+   "rssi": null,
+   "last_seen": null,
+   "parent": "matter:4",
+   "depth": 5,
+   "attrs": {
+    "matter": {
+     "node_id": 10,
+     "is_bridge": false,
+     "vendor_name": "IKEA of Sweden",
+     "vendor_id": 4476,
+     "product_name": "MYGGBETT door/window sensor",
+     "product_id": 32777,
+     "software_version": "1.1.4",
+     "reboot_count": 20,
+     "uptime": 822101,
+     "boot_reason": "power_on_reboot",
+     "interfaces": [
+      {
+       "name": "ot0",
+       "operational": true,
+       "type": "thread",
+       "hardware_address": "1a:2b:3c:4d:5e:6f:00:17",
+       "ip_addresses": [
+        "fd11:2233:4455:1:1a2b:3c4d:5e6f:17"
+       ]
+      }
+     ],
+     "ip_addresses": [
+      "fd11:2233:4455:1:1a2b:3c4d:5e6f:17"
+     ],
+     "transport": "thread"
+    },
+    "thread": {
+     "ext_address": "1a2b3c4d5e6f0017",
+     "rloc16": null,
+     "role": "sleepy_end_device",
+     "role_raw": 2,
+     "channel": 15,
+     "network_name": "ha-thread-1a2b",
+     "pan_id": "0x1A2B",
+     "ext_pan_id": "9f3a1c22b4d05e61",
+     "partition_id": 1234,
+     "leader_router_id": null,
+     "active_faults": []
+    },
+    "ext_address": "1a2b3c4d5e6f0017",
+    "rloc16": "0x0000"
+   }
+  },
+  {
+   "id": "matter:11",
+   "name": "Alpstuga Office",
+   "protocol": "thread",
+   "role": "sleepy_end_device",
+   "network": "threadnet:9f3a1c22b4d05e61",
+   "technologies": [
+    "matter",
+    "thread"
+   ],
+   "available": true,
+   "virtual": false,
+   "device_id": "m11",
+   "manufacturer": "IKEA of Sweden",
+   "model": "ALPSTUGA air quality monitor",
+   "sw_version": "1.1.4",
+   "area_id": null,
+   "area_name": "Office",
+   "icon_hint": "sensor.carbon_dioxide",
+   "lqi": null,
+   "rssi": null,
+   "last_seen": null,
+   "parent": "matter:5",
+   "depth": 5,
+   "attrs": {
+    "matter": {
+     "node_id": 11,
+     "is_bridge": false,
+     "vendor_name": "IKEA of Sweden",
+     "vendor_id": 4476,
+     "product_name": "ALPSTUGA air quality monitor",
+     "product_id": 32778,
+     "software_version": "1.1.4",
+     "reboot_count": 26,
+     "uptime": 1007664,
+     "boot_reason": "power_on_reboot",
+     "interfaces": [
+      {
+       "name": "ot0",
+       "operational": true,
+       "type": "thread",
+       "hardware_address": "1a:2b:3c:4d:5e:6f:00:18",
+       "ip_addresses": [
+        "fd11:2233:4455:1:1a2b:3c4d:5e6f:18"
+       ]
+      }
+     ],
+     "ip_addresses": [
+      "fd11:2233:4455:1:1a2b:3c4d:5e6f:18"
+     ],
+     "transport": "thread"
+    },
+    "thread": {
+     "ext_address": "1a2b3c4d5e6f0018",
+     "rloc16": null,
+     "role": "sleepy_end_device",
+     "role_raw": 2,
+     "channel": 15,
+     "network_name": "ha-thread-1a2b",
+     "pan_id": "0x1A2B",
+     "ext_pan_id": "9f3a1c22b4d05e61",
+     "partition_id": 1234,
+     "leader_router_id": null,
+     "active_faults": []
+    },
+    "ext_address": "1a2b3c4d5e6f0018",
+    "rloc16": "0x0000"
+   }
+  },
+  {
+   "id": "matter:12",
+   "name": "Myggbett Hallway",
+   "protocol": "thread",
+   "role": "sleepy_end_device",
+   "network": "threadnet:9f3a1c22b4d05e61",
+   "technologies": [
+    "matter",
+    "thread"
+   ],
+   "available": true,
+   "virtual": false,
+   "device_id": "m12",
+   "manufacturer": "IKEA of Sweden",
+   "model": "MYGGBETT door/window sensor",
+   "sw_version": "1.1.4",
+   "area_id": null,
+   "area_name": "Hallway",
+   "icon_hint": "binary_sensor.door",
+   "lqi": null,
+   "rssi": null,
+   "last_seen": null,
+   "parent": "matter:6",
+   "depth": 5,
+   "attrs": {
+    "matter": {
+     "node_id": 12,
+     "is_bridge": false,
+     "vendor_name": "IKEA of Sweden",
+     "vendor_id": 4476,
+     "product_name": "MYGGBETT door/window sensor",
+     "product_id": 32779,
+     "software_version": "1.1.4",
+     "reboot_count": 27,
+     "uptime": 1684192,
+     "boot_reason": "power_on_reboot",
+     "interfaces": [
+      {
+       "name": "ot0",
+       "operational": true,
+       "type": "thread",
+       "hardware_address": "1a:2b:3c:4d:5e:6f:00:19",
+       "ip_addresses": [
+        "fd11:2233:4455:1:1a2b:3c4d:5e6f:19"
+       ]
+      }
+     ],
+     "ip_addresses": [
+      "fd11:2233:4455:1:1a2b:3c4d:5e6f:19"
+     ],
+     "transport": "thread"
+    },
+    "thread": {
+     "ext_address": "1a2b3c4d5e6f0019",
+     "rloc16": null,
+     "role": "sleepy_end_device",
+     "role_raw": 2,
+     "channel": 15,
+     "network_name": "ha-thread-1a2b",
+     "pan_id": "0x1A2B",
+     "ext_pan_id": "9f3a1c22b4d05e61",
+     "partition_id": 1234,
+     "leader_router_id": null,
+     "active_faults": []
+    },
+    "ext_address": "1a2b3c4d5e6f0019",
+    "rloc16": "0x0000"
+   }
+  },
+  {
+   "id": "matter:13",
+   "name": "Alpstuga Bathroom",
+   "protocol": "thread",
+   "role": "sleepy_end_device",
+   "network": "threadnet:9f3a1c22b4d05e61",
+   "technologies": [
+    "matter",
+    "thread"
+   ],
+   "available": false,
+   "virtual": false,
+   "device_id": "m13",
+   "manufacturer": "IKEA of Sweden",
+   "model": "ALPSTUGA air quality monitor",
+   "sw_version": "1.1.4",
+   "area_id": null,
+   "area_name": "Bathroom",
+   "icon_hint": "sensor.carbon_dioxide",
+   "lqi": null,
+   "rssi": null,
+   "last_seen": null,
+   "parent": "matter:1",
+   "depth": 4,
+   "attrs": {
+    "matter": {
+     "node_id": 13,
+     "is_bridge": false,
+     "vendor_name": "IKEA of Sweden",
+     "vendor_id": 4476,
+     "product_name": "ALPSTUGA air quality monitor",
+     "product_id": 32780,
+     "software_version": "1.1.4",
+     "reboot_count": 24,
+     "uptime": 954614,
+     "boot_reason": "power_on_reboot",
+     "interfaces": [
+      {
+       "name": "ot0",
+       "operational": true,
+       "type": "thread",
+       "hardware_address": "1a:2b:3c:4d:5e:6f:00:1a",
+       "ip_addresses": [
+        "fd11:2233:4455:1:1a2b:3c4d:5e6f:1a"
+       ]
+      }
+     ],
+     "ip_addresses": [
+      "fd11:2233:4455:1:1a2b:3c4d:5e6f:1a"
+     ],
+     "transport": "thread"
+    },
+    "thread": {
+     "ext_address": "1a2b3c4d5e6f001a",
+     "rloc16": null,
+     "role": "sleepy_end_device",
+     "role_raw": 2,
+     "channel": 15,
+     "network_name": "ha-thread-1a2b",
+     "pan_id": "0x1A2B",
+     "ext_pan_id": "9f3a1c22b4d05e61",
+     "partition_id": 1234,
+     "leader_router_id": null,
+     "active_faults": []
+    },
+    "ext_address": "1a2b3c4d5e6f001a",
+    "rloc16": "0x0000"
+   }
+  },
+  {
+   "id": "matter:14",
+   "name": "Myggbett Garden",
+   "protocol": "thread",
+   "role": "sleepy_end_device",
+   "network": "threadnet:9f3a1c22b4d05e61",
+   "technologies": [
+    "matter",
+    "thread"
+   ],
+   "available": true,
+   "virtual": false,
+   "device_id": "m14",
+   "manufacturer": "IKEA of Sweden",
+   "model": "MYGGBETT door/window sensor",
+   "sw_version": "1.1.4",
+   "area_id": null,
+   "area_name": "Garden",
+   "icon_hint": "binary_sensor.door",
+   "lqi": null,
+   "rssi": null,
+   "last_seen": null,
+   "parent": "matter:2",
+   "depth": 4,
+   "attrs": {
+    "matter": {
+     "node_id": 14,
+     "is_bridge": false,
+     "vendor_name": "IKEA of Sweden",
+     "vendor_id": 4476,
+     "product_name": "MYGGBETT door/window sensor",
+     "product_id": 32781,
+     "software_version": "1.1.4",
+     "reboot_count": 7,
+     "uptime": 2174734,
+     "boot_reason": "power_on_reboot",
+     "interfaces": [
+      {
+       "name": "ot0",
+       "operational": true,
+       "type": "thread",
+       "hardware_address": "1a:2b:3c:4d:5e:6f:00:1b",
+       "ip_addresses": [
+        "fd11:2233:4455:1:1a2b:3c4d:5e6f:1b"
+       ]
+      }
+     ],
+     "ip_addresses": [
+      "fd11:2233:4455:1:1a2b:3c4d:5e6f:1b"
+     ],
+     "transport": "thread"
+    },
+    "thread": {
+     "ext_address": "1a2b3c4d5e6f001b",
+     "rloc16": null,
+     "role": "sleepy_end_device",
+     "role_raw": 2,
+     "channel": 15,
+     "network_name": "ha-thread-1a2b",
+     "pan_id": "0x1A2B",
+     "ext_pan_id": "9f3a1c22b4d05e61",
+     "partition_id": 1234,
+     "leader_router_id": null,
+     "active_faults": []
+    },
+    "ext_address": "1a2b3c4d5e6f001b",
+    "rloc16": "0x0000"
+   }
+  },
+  {
+   "id": "matter:15",
+   "name": "Alpstuga Living room",
+   "protocol": "thread",
+   "role": "sleepy_end_device",
+   "network": "threadnet:9f3a1c22b4d05e61",
+   "technologies": [
+    "matter",
+    "thread"
+   ],
+   "available": true,
+   "virtual": false,
+   "device_id": "m15",
+   "manufacturer": "IKEA of Sweden",
+   "model": "ALPSTUGA air quality monitor",
+   "sw_version": "1.1.4",
+   "area_id": null,
+   "area_name": "Living room",
+   "icon_hint": "sensor.carbon_dioxide",
+   "lqi": null,
+   "rssi": null,
+   "last_seen": null,
+   "parent": "matter:3",
+   "depth": 4,
+   "attrs": {
+    "matter": {
+     "node_id": 15,
+     "is_bridge": false,
+     "vendor_name": "IKEA of Sweden",
+     "vendor_id": 4476,
+     "product_name": "ALPSTUGA air quality monitor",
+     "product_id": 32782,
+     "software_version": "1.1.4",
+     "reboot_count": 16,
+     "uptime": 1494937,
+     "boot_reason": "power_on_reboot",
+     "interfaces": [
+      {
+       "name": "ot0",
+       "operational": true,
+       "type": "thread",
+       "hardware_address": "1a:2b:3c:4d:5e:6f:00:1c",
+       "ip_addresses": [
+        "fd11:2233:4455:1:1a2b:3c4d:5e6f:1c"
+       ]
+      }
+     ],
+     "ip_addresses": [
+      "fd11:2233:4455:1:1a2b:3c4d:5e6f:1c"
+     ],
+     "transport": "thread"
+    },
+    "thread": {
+     "ext_address": "1a2b3c4d5e6f001c",
+     "rloc16": null,
+     "role": "sleepy_end_device",
+     "role_raw": 2,
+     "channel": 15,
+     "network_name": "ha-thread-1a2b",
+     "pan_id": "0x1A2B",
+     "ext_pan_id": "9f3a1c22b4d05e61",
+     "partition_id": 1234,
+     "leader_router_id": null,
+     "active_faults": []
+    },
+    "ext_address": "1a2b3c4d5e6f001c",
+    "rloc16": "0x0000"
+   }
+  },
+  {
+   "id": "matter:16",
+   "name": "Myggbett Kitchen",
+   "protocol": "thread",
+   "role": "sleepy_end_device",
+   "network": "threadnet:9f3a1c22b4d05e61",
+   "technologies": [
+    "matter",
+    "thread"
+   ],
+   "available": true,
+   "virtual": false,
+   "device_id": "m16",
+   "manufacturer": "IKEA of Sweden",
+   "model": "MYGGBETT door/window sensor",
+   "sw_version": "1.1.4",
+   "area_id": null,
+   "area_name": "Kitchen",
+   "icon_hint": "binary_sensor.door",
+   "lqi": null,
+   "rssi": null,
+   "last_seen": null,
+   "parent": "matter:4",
+   "depth": 5,
+   "attrs": {
+    "matter": {
+     "node_id": 16,
+     "is_bridge": false,
+     "vendor_name": "IKEA of Sweden",
+     "vendor_id": 4476,
+     "product_name": "MYGGBETT door/window sensor",
+     "product_id": 32783,
+     "software_version": "1.1.4",
+     "reboot_count": 24,
+     "uptime": 125151,
+     "boot_reason": "power_on_reboot",
+     "interfaces": [
+      {
+       "name": "ot0",
+       "operational": true,
+       "type": "thread",
+       "hardware_address": "1a:2b:3c:4d:5e:6f:00:1d",
+       "ip_addresses": [
+        "fd11:2233:4455:1:1a2b:3c4d:5e6f:1d"
+       ]
+      }
+     ],
+     "ip_addresses": [
+      "fd11:2233:4455:1:1a2b:3c4d:5e6f:1d"
+     ],
+     "transport": "thread"
+    },
+    "thread": {
+     "ext_address": "1a2b3c4d5e6f001d",
+     "rloc16": null,
+     "role": "sleepy_end_device",
+     "role_raw": 2,
+     "channel": 15,
+     "network_name": "ha-thread-1a2b",
+     "pan_id": "0x1A2B",
+     "ext_pan_id": "9f3a1c22b4d05e61",
+     "partition_id": 1234,
+     "leader_router_id": null,
+     "active_faults": []
+    },
+    "ext_address": "1a2b3c4d5e6f001d",
+    "rloc16": "0x0000"
+   }
+  },
+  {
+   "id": "matter:17",
+   "name": "Alpstuga Bedroom",
+   "protocol": "thread",
+   "role": "sleepy_end_device",
+   "network": "threadnet:9f3a1c22b4d05e61",
+   "technologies": [
+    "matter",
+    "thread"
+   ],
+   "available": true,
+   "virtual": false,
+   "device_id": "m17",
+   "manufacturer": "IKEA of Sweden",
+   "model": "ALPSTUGA air quality monitor",
+   "sw_version": "1.1.4",
+   "area_id": null,
+   "area_name": "Bedroom",
+   "icon_hint": "sensor.carbon_dioxide",
+   "lqi": null,
+   "rssi": null,
+   "last_seen": null,
+   "parent": "matter:5",
+   "depth": 5,
+   "attrs": {
+    "matter": {
+     "node_id": 17,
+     "is_bridge": false,
+     "vendor_name": "IKEA of Sweden",
+     "vendor_id": 4476,
+     "product_name": "ALPSTUGA air quality monitor",
+     "product_id": 32784,
+     "software_version": "1.1.4",
+     "reboot_count": 1,
+     "uptime": 1175566,
+     "boot_reason": "power_on_reboot",
+     "interfaces": [
+      {
+       "name": "ot0",
+       "operational": true,
+       "type": "thread",
+       "hardware_address": "1a:2b:3c:4d:5e:6f:00:1e",
+       "ip_addresses": [
+        "fd11:2233:4455:1:1a2b:3c4d:5e6f:1e"
+       ]
+      }
+     ],
+     "ip_addresses": [
+      "fd11:2233:4455:1:1a2b:3c4d:5e6f:1e"
+     ],
+     "transport": "thread"
+    },
+    "thread": {
+     "ext_address": "1a2b3c4d5e6f001e",
+     "rloc16": null,
+     "role": "sleepy_end_device",
+     "role_raw": 2,
+     "channel": 15,
+     "network_name": "ha-thread-1a2b",
+     "pan_id": "0x1A2B",
+     "ext_pan_id": "9f3a1c22b4d05e61",
+     "partition_id": 1234,
+     "leader_router_id": null,
+     "active_faults": []
+    },
+    "ext_address": "1a2b3c4d5e6f001e",
+    "rloc16": "0x0000"
+   }
+  },
+  {
+   "id": "matter:18",
+   "name": "Myggbett Office",
+   "protocol": "thread",
+   "role": "sleepy_end_device",
+   "network": "threadnet:9f3a1c22b4d05e61",
+   "technologies": [
+    "matter",
+    "thread"
+   ],
+   "available": true,
+   "virtual": false,
+   "device_id": "m18",
+   "manufacturer": "IKEA of Sweden",
+   "model": "MYGGBETT door/window sensor",
+   "sw_version": "1.1.4",
+   "area_id": null,
+   "area_name": "Office",
+   "icon_hint": "binary_sensor.door",
+   "lqi": null,
+   "rssi": null,
+   "last_seen": null,
+   "parent": "matter:6",
+   "depth": 5,
+   "attrs": {
+    "matter": {
+     "node_id": 18,
+     "is_bridge": false,
+     "vendor_name": "IKEA of Sweden",
+     "vendor_id": 4476,
+     "product_name": "MYGGBETT door/window sensor",
+     "product_id": 32785,
+     "software_version": "1.1.4",
+     "reboot_count": 16,
+     "uptime": 1090656,
+     "boot_reason": "power_on_reboot",
+     "interfaces": [
+      {
+       "name": "ot0",
+       "operational": true,
+       "type": "thread",
+       "hardware_address": "1a:2b:3c:4d:5e:6f:00:1f",
+       "ip_addresses": [
+        "fd11:2233:4455:1:1a2b:3c4d:5e6f:1f"
+       ]
+      }
+     ],
+     "ip_addresses": [
+      "fd11:2233:4455:1:1a2b:3c4d:5e6f:1f"
+     ],
+     "transport": "thread"
+    },
+    "thread": {
+     "ext_address": "1a2b3c4d5e6f001f",
+     "rloc16": null,
+     "role": "sleepy_end_device",
+     "role_raw": 2,
+     "channel": 15,
+     "network_name": "ha-thread-1a2b",
+     "pan_id": "0x1A2B",
+     "ext_pan_id": "9f3a1c22b4d05e61",
+     "partition_id": 1234,
+     "leader_router_id": null,
+     "active_faults": []
+    },
+    "ext_address": "1a2b3c4d5e6f001f",
+    "rloc16": "0x0000"
+   }
+  },
+  {
+   "id": "matter:19",
+   "name": "Alpstuga Hallway",
+   "protocol": "thread",
+   "role": "sleepy_end_device",
+   "network": "threadnet:9f3a1c22b4d05e61",
+   "technologies": [
+    "matter",
+    "thread"
+   ],
+   "available": true,
+   "virtual": false,
+   "device_id": "m19",
+   "manufacturer": "IKEA of Sweden",
+   "model": "ALPSTUGA air quality monitor",
+   "sw_version": "1.1.4",
+   "area_id": null,
+   "area_name": "Hallway",
+   "icon_hint": "sensor.carbon_dioxide",
+   "lqi": null,
+   "rssi": null,
+   "last_seen": null,
+   "parent": "matter:1",
+   "depth": 4,
+   "attrs": {
+    "matter": {
+     "node_id": 19,
+     "is_bridge": false,
+     "vendor_name": "IKEA of Sweden",
+     "vendor_id": 4476,
+     "product_name": "ALPSTUGA air quality monitor",
+     "product_id": 32786,
+     "software_version": "1.1.4",
+     "reboot_count": 7,
+     "uptime": 2541737,
+     "boot_reason": "power_on_reboot",
+     "interfaces": [
+      {
+       "name": "ot0",
+       "operational": true,
+       "type": "thread",
+       "hardware_address": "1a:2b:3c:4d:5e:6f:00:20",
+       "ip_addresses": [
+        "fd11:2233:4455:1:1a2b:3c4d:5e6f:20"
+       ]
+      }
+     ],
+     "ip_addresses": [
+      "fd11:2233:4455:1:1a2b:3c4d:5e6f:20"
+     ],
+     "transport": "thread"
+    },
+    "thread": {
+     "ext_address": "1a2b3c4d5e6f0020",
+     "rloc16": null,
+     "role": "sleepy_end_device",
+     "role_raw": 2,
+     "channel": 15,
+     "network_name": "ha-thread-1a2b",
+     "pan_id": "0x1A2B",
+     "ext_pan_id": "9f3a1c22b4d05e61",
+     "partition_id": 1234,
+     "leader_router_id": null,
+     "active_faults": []
+    },
+    "ext_address": "1a2b3c4d5e6f0020",
+    "rloc16": "0x0000"
+   }
+  },
+  {
+   "id": "matter:20",
+   "name": "Myggbett Bathroom",
+   "protocol": "thread",
+   "role": "sleepy_end_device",
+   "network": "threadnet:9f3a1c22b4d05e61",
+   "technologies": [
+    "matter",
+    "thread"
+   ],
+   "available": true,
+   "virtual": false,
+   "device_id": "m20",
+   "manufacturer": "IKEA of Sweden",
+   "model": "MYGGBETT door/window sensor",
+   "sw_version": "1.1.4",
+   "area_id": null,
+   "area_name": "Bathroom",
+   "icon_hint": "binary_sensor.door",
+   "lqi": null,
+   "rssi": null,
+   "last_seen": null,
+   "parent": "matter:2",
+   "depth": 4,
+   "attrs": {
+    "matter": {
+     "node_id": 20,
+     "is_bridge": false,
+     "vendor_name": "IKEA of Sweden",
+     "vendor_id": 4476,
+     "product_name": "MYGGBETT door/window sensor",
+     "product_id": 32787,
+     "software_version": "1.1.4",
+     "reboot_count": 12,
+     "uptime": 1879408,
+     "boot_reason": "power_on_reboot",
+     "interfaces": [
+      {
+       "name": "ot0",
+       "operational": true,
+       "type": "thread",
+       "hardware_address": "1a:2b:3c:4d:5e:6f:00:21",
+       "ip_addresses": [
+        "fd11:2233:4455:1:1a2b:3c4d:5e6f:21"
+       ]
+      }
+     ],
+     "ip_addresses": [
+      "fd11:2233:4455:1:1a2b:3c4d:5e6f:21"
+     ],
+     "transport": "thread"
+    },
+    "thread": {
+     "ext_address": "1a2b3c4d5e6f0021",
+     "rloc16": null,
+     "role": "sleepy_end_device",
+     "role_raw": 2,
+     "channel": 15,
+     "network_name": "ha-thread-1a2b",
+     "pan_id": "0x1A2B",
+     "ext_pan_id": "9f3a1c22b4d05e61",
+     "partition_id": 1234,
+     "leader_router_id": null,
+     "active_faults": []
+    },
+    "ext_address": "1a2b3c4d5e6f0021",
+    "rloc16": "0x0000"
+   }
+  },
+  {
+   "id": "matter:99",
+   "name": "Eve Energy Office",
+   "protocol": "ip",
+   "role": "end_device",
+   "network": "ipnet",
+   "technologies": [
+    "matter",
+    "wifi"
+   ],
+   "available": true,
+   "virtual": false,
+   "device_id": "m99",
+   "manufacturer": "Eve Systems",
+   "model": "Eve Energy",
+   "sw_version": null,
+   "area_id": null,
+   "area_name": "Office",
+   "icon_hint": "switch",
+   "lqi": null,
+   "rssi": -78,
+   "last_seen": null,
+   "parent": "ipnet",
+   "depth": 2,
+   "attrs": {
+    "matter": {
+     "node_id": 99,
+     "is_bridge": false,
+     "vendor_name": "Eve Systems",
+     "product_name": "Eve Energy",
+     "transport": "wifi",
+     "wifi": {
+      "bssid": null,
+      "security_type": null,
+      "wifi_version": null,
+      "channel": 6,
+      "rssi": -78
+     }
+    },
+    "wifi": {
+     "bssid": null,
+     "security_type": null,
+     "wifi_version": null,
+     "channel": 6,
+     "rssi": -78
+    }
+   }
+  },
+  {
+   "id": "thread:3e1f00aa12bc907b",
+   "name": "OpenThread BorderRouter #907B",
+   "protocol": "thread",
+   "role": "border_router",
+   "network": "threadnet:9f3a1c22b4d05e61",
+   "technologies": [
+    "thread"
+   ],
+   "available": true,
+   "virtual": false,
+   "device_id": null,
+   "manufacturer": "OpenThread",
+   "model": "BorderRouter",
+   "sw_version": null,
+   "area_id": null,
+   "area_name": null,
+   "icon_hint": null,
+   "lqi": null,
+   "rssi": null,
+   "last_seen": null,
+   "parent": "threadnet:9f3a1c22b4d05e61",
+   "depth": 2,
+   "attrs": {
+    "ext_address": "3e1f00aa12bc907b",
+    "reported_by": null,
+    "border_router": {
+     "instance_name": "OpenThread BorderRouter #907B",
+     "vendor_name": "OpenThread",
+     "model_name": "BorderRouter",
+     "network_name": "ha-thread-1a2b",
+     "extended_pan_id": "9f3a1c22b4d05e61",
+     "thread_version": "1.4.0",
+     "addresses": [
+      "fd9f:3a1c:22b4:d05e:1234:5678:9abc:def0"
+     ]
+    },
+    "preferred": true,
+    "rloc16": "0x0400"
+   }
+  },
+  {
+   "id": "thread:5e1fa21c0b6e9d02",
+   "name": "HomePod mini",
+   "protocol": "thread",
+   "role": "border_router",
+   "network": "threadnet:9f3a1c22b4d05e61",
+   "technologies": [
+    "thread"
+   ],
+   "available": true,
+   "virtual": false,
+   "device_id": null,
+   "manufacturer": "Apple Inc.",
+   "model": "HomePod mini",
+   "sw_version": null,
+   "area_id": null,
+   "area_name": null,
+   "icon_hint": null,
+   "lqi": null,
+   "rssi": null,
+   "last_seen": null,
+   "parent": "thread:3e1f00aa12bc907b",
+   "depth": 3,
+   "attrs": {
+    "ext_address": "5e1fa21c0b6e9d02",
+    "reported_by": null,
+    "border_router": {
+     "instance_name": "HomePod mini",
+     "vendor_name": "Apple Inc.",
+     "model_name": "HomePod mini",
+     "network_name": "ha-thread-1a2b",
+     "extended_pan_id": "9f3a1c22b4d05e61"
+    },
+    "preferred": false
+   }
+  },
+  {
+   "id": "thread:4c2d8e10a3b7f2d9",
+   "name": "Google TV Streamer #7E21",
+   "protocol": "thread",
+   "role": "border_router",
+   "network": "threadnet:7e21c0ffee0a1b2c",
+   "technologies": [
+    "thread"
+   ],
+   "available": true,
+   "virtual": false,
+   "device_id": null,
+   "manufacturer": "Google Inc.",
+   "model": "Google TV Streamer",
+   "sw_version": null,
+   "area_id": null,
+   "area_name": null,
+   "icon_hint": null,
+   "lqi": null,
+   "rssi": null,
+   "last_seen": null,
+   "parent": "threadnet:7e21c0ffee0a1b2c",
+   "depth": 2,
+   "attrs": {
+    "ext_address": "4c2d8e10a3b7f2d9",
+    "reported_by": null,
+    "border_router": {
+     "instance_name": "Google TV Streamer #7E21",
+     "vendor_name": "Google Inc.",
+     "model_name": "Google TV Streamer",
+     "network_name": "Google-7E21",
+     "extended_pan_id": "7e21c0ffee0a1b2c"
+    },
+    "preferred": false
+   }
+  },
+  {
+   "id": "threadnet:9f3a1c22b4d05e61",
+   "name": "ha-thread-1a2b",
+   "protocol": "thread",
+   "role": "network",
+   "network": "threadnet:9f3a1c22b4d05e61",
+   "technologies": [
+    "thread"
+   ],
+   "available": true,
+   "virtual": true,
+   "device_id": null,
+   "manufacturer": null,
+   "model": null,
+   "sw_version": null,
+   "area_id": null,
+   "area_name": null,
+   "icon_hint": null,
+   "lqi": null,
+   "rssi": null,
+   "last_seen": null,
+   "parent": "hub",
+   "depth": 1,
+   "attrs": {
+    "extended_pan_id": "9f3a1c22b4d05e61",
+    "network_name": "ha-thread-1a2b",
+    "channel": 15,
+    "pan_id": "1a2b",
+    "dataset_known": true,
+    "preferred": true,
+    "partition_ids": [
+     1234
+    ],
+    "border_routers": 2
+   }
+  },
+  {
+   "id": "threadnet:7e21c0ffee0a1b2c",
+   "name": "Google-7E21",
+   "protocol": "thread",
+   "role": "network",
+   "network": "threadnet:7e21c0ffee0a1b2c",
+   "technologies": [
+    "thread"
+   ],
+   "available": true,
+   "virtual": true,
+   "device_id": null,
+   "manufacturer": null,
+   "model": null,
+   "sw_version": null,
+   "area_id": null,
+   "area_name": null,
+   "icon_hint": null,
+   "lqi": null,
+   "rssi": null,
+   "last_seen": null,
+   "parent": "hub",
+   "depth": 1,
+   "attrs": {
+    "extended_pan_id": "7e21c0ffee0a1b2c",
+    "network_name": "Google-7E21",
+    "channel": null,
+    "pan_id": null,
+    "dataset_known": false,
+    "preferred": false,
+    "partition_ids": [],
+    "border_routers": 1
+   }
+  },
+  {
+   "id": "ipnet",
+   "name": "Wi-Fi / Ethernet",
+   "protocol": "ip",
+   "role": "network",
+   "network": "ipnet",
+   "technologies": [
+    "wifi",
+    "ethernet"
+   ],
+   "available": true,
+   "virtual": true,
+   "device_id": null,
+   "manufacturer": null,
+   "model": null,
+   "sw_version": null,
+   "area_id": null,
+   "area_name": null,
+   "icon_hint": null,
+   "lqi": null,
+   "rssi": null,
+   "last_seen": null,
+   "parent": "hub",
+   "depth": 1,
+   "attrs": {}
+  }
+ ],
+ "links": [
+  {
+   "id": "zigbee:84:18:26:00:00:10:00:00|zigbee:84:18:26:00:00:10:00:01",
+   "source": "zigbee:84:18:26:00:00:10:00:00",
+   "target": "zigbee:84:18:26:00:00:10:00:01",
+   "kind": "mesh",
+   "tree": true,
+   "scale": "zigbee_lqi",
+   "quality": 56,
+   "level": "fair",
+   "metrics": {
+    "lqi_source": 142,
+    "relationship_source": "Sibling",
+    "lqi_target": 226,
+    "relationship_target": "Sibling"
+   }
+  },
+  {
+   "id": "zigbee:84:18:26:00:00:10:00:00|zigbee:84:18:26:00:00:10:00:02",
+   "source": "zigbee:84:18:26:00:00:10:00:00",
+   "target": "zigbee:84:18:26:00:00:10:00:02",
+   "kind": "mesh",
+   "tree": true,
+   "scale": "zigbee_lqi",
+   "quality": 38,
+   "level": "fair",
+   "metrics": {
+    "lqi_source": 98,
+    "relationship_source": "Sibling",
+    "lqi_target": 171,
+    "relationship_target": "Sibling"
+   }
+  },
+  {
+   "id": "zigbee:84:18:26:00:00:10:00:00|zigbee:84:18:26:00:00:10:00:03",
+   "source": "zigbee:84:18:26:00:00:10:00:00",
+   "target": "zigbee:84:18:26:00:00:10:00:03",
+   "kind": "mesh",
+   "tree": true,
+   "scale": "zigbee_lqi",
+   "quality": 63,
+   "level": "good",
+   "metrics": {
+    "lqi_source": 161,
+    "relationship_source": "Sibling",
+    "lqi_target": 209,
+    "relationship_target": "Sibling"
+   }
+  },
+  {
+   "id": "zigbee:00:11:22:33:44:55:66:77|zigbee:84:18:26:00:00:10:00:00",
+   "source": "zigbee:84:18:26:00:00:10:00:00",
+   "target": "zigbee:00:11:22:33:44:55:66:77",
+   "kind": "mesh",
+   "tree": true,
+   "scale": "zigbee_lqi",
+   "quality": 16,
+   "level": "poor",
+   "metrics": {
+    "lqi_source": 40,
+    "relationship_source": "Sibling"
+   }
+  },
+  {
+   "id": "zigbee:84:18:26:00:00:10:00:00|zigbee:84:18:26:00:00:10:00:14",
+   "source": "zigbee:84:18:26:00:00:10:00:00",
+   "target": "zigbee:84:18:26:00:00:10:00:14",
+   "kind": "child",
+   "tree": true,
+   "scale": "zigbee_lqi",
+   "quality": 59,
+   "level": "fair",
+   "metrics": {
+    "lqi_source": 150
+   }
+  },
+  {
+   "id": "zigbee:84:18:26:00:00:10:00:00|zigbee:84:18:26:00:00:10:00:15",
+   "source": "zigbee:84:18:26:00:00:10:00:00",
+   "target": "zigbee:84:18:26:00:00:10:00:15",
+   "kind": "child",
+   "tree": true,
+   "scale": "zigbee_lqi",
+   "quality": 59,
+   "level": "fair",
+   "metrics": {
+    "lqi_source": 150
+   }
+  },
+  {
+   "id": "zigbee:84:18:26:00:00:10:00:00|zigbee:84:18:26:00:00:10:00:16",
+   "source": "zigbee:84:18:26:00:00:10:00:00",
+   "target": "zigbee:84:18:26:00:00:10:00:16",
+   "kind": "child",
+   "tree": true,
+   "scale": "zigbee_lqi",
+   "quality": 35,
+   "level": "fair",
+   "metrics": {
+    "lqi_source": 90
+   }
+  },
+  {
+   "id": "zigbee:84:18:26:00:00:10:00:01|zigbee:84:18:26:00:00:10:00:02",
+   "source": "zigbee:84:18:26:00:00:10:00:01",
+   "target": "zigbee:84:18:26:00:00:10:00:02",
+   "kind": "mesh",
+   "tree": false,
+   "scale": "zigbee_lqi",
+   "quality": 32,
+   "level": "fair",
+   "metrics": {
+    "lqi_source": 230,
+    "relationship_source": "Sibling",
+    "lqi_target": 81,
+    "relationship_target": "Sibling"
+   }
+  },
+  {
+   "id": "zigbee:84:18:26:00:00:10:00:01|zigbee:84:18:26:00:00:10:00:04",
+   "source": "zigbee:84:18:26:00:00:10:00:01",
+   "target": "zigbee:84:18:26:00:00:10:00:04",
+   "kind": "mesh",
+   "tree": false,
+   "scale": "zigbee_lqi",
+   "quality": 13,
+   "level": "poor",
+   "metrics": {
+    "lqi_source": 34,
+    "relationship_source": "Sibling",
+    "lqi_target": 50,
+    "relationship_target": "Sibling"
+   }
+  },
+  {
+   "id": "zigbee:84:18:26:00:00:10:00:01|zigbee:84:18:26:00:00:10:00:06",
+   "source": "zigbee:84:18:26:00:00:10:00:01",
+   "target": "zigbee:84:18:26:00:00:10:00:06",
+   "kind": "mesh",
+   "tree": false,
+   "scale": "zigbee_lqi",
+   "quality": 16,
+   "level": "poor",
+   "metrics": {
+    "lqi_source": 42,
+    "relationship_source": "Sibling"
+   }
+  },
+  {
+   "id": "zigbee:84:18:26:00:00:10:00:01|zigbee:84:18:26:00:00:10:00:1a",
+   "source": "zigbee:84:18:26:00:00:10:00:01",
+   "target": "zigbee:84:18:26:00:00:10:00:1a",
+   "kind": "child",
+   "tree": true,
+   "scale": "zigbee_lqi",
+   "quality": 90,
+   "level": "good",
+   "metrics": {
+    "lqi_source": 230
+   }
+  },
+  {
+   "id": "zigbee:84:18:26:00:00:10:00:02|zigbee:84:18:26:00:00:10:00:03",
+   "source": "zigbee:84:18:26:00:00:10:00:02",
+   "target": "zigbee:84:18:26:00:00:10:00:03",
+   "kind": "mesh",
+   "tree": false,
+   "scale": "zigbee_lqi",
+   "quality": 50,
+   "level": "fair",
+   "metrics": {
+    "lqi_source": 128,
+    "relationship_source": "Sibling"
+   }
+  },
+  {
+   "id": "zigbee:84:18:26:00:00:10:00:02|zigbee:84:18:26:00:00:10:00:04",
+   "source": "zigbee:84:18:26:00:00:10:00:02",
+   "target": "zigbee:84:18:26:00:00:10:00:04",
+   "kind": "mesh",
+   "tree": true,
+   "scale": "zigbee_lqi",
+   "quality": 64,
+   "level": "good",
+   "metrics": {
+    "lqi_source": 164,
+    "relationship_source": "Sibling"
+   }
+  },
+  {
+   "id": "zigbee:84:18:26:00:00:10:00:02|zigbee:84:18:26:00:00:10:00:05",
+   "source": "zigbee:84:18:26:00:00:10:00:02",
+   "target": "zigbee:84:18:26:00:00:10:00:05",
+   "kind": "mesh",
+   "tree": false,
+   "scale": "zigbee_lqi",
+   "quality": 30,
+   "level": "fair",
+   "metrics": {
+    "lqi_source": 77,
+    "relationship_source": "Sibling",
+    "lqi_target": 160,
+    "relationship_target": "Sibling"
+   }
+  },
+  {
+   "id": "zigbee:84:18:26:00:00:10:00:02|zigbee:84:18:26:00:00:10:00:1b",
+   "source": "zigbee:84:18:26:00:00:10:00:02",
+   "target": "zigbee:84:18:26:00:00:10:00:1b",
+   "kind": "child",
+   "tree": true,
+   "scale": "zigbee_lqi",
+   "quality": 59,
+   "level": "fair",
+   "metrics": {
+    "lqi_source": 150
+   }
+  },
+  {
+   "id": "zigbee:84:18:26:00:00:10:00:03|zigbee:84:18:26:00:00:10:00:04",
+   "source": "zigbee:84:18:26:00:00:10:00:03",
+   "target": "zigbee:84:18:26:00:00:10:00:04",
+   "kind": "mesh",
+   "tree": false,
+   "scale": "zigbee_lqi",
+   "quality": 30,
+   "level": "fair",
+   "metrics": {
+    "lqi_source": 76,
+    "relationship_source": "Sibling"
+   }
+  },
+  {
+   "id": "zigbee:84:18:26:00:00:10:00:03|zigbee:84:18:26:00:00:10:00:05",
+   "source": "zigbee:84:18:26:00:00:10:00:03",
+   "target": "zigbee:84:18:26:00:00:10:00:05",
+   "kind": "mesh",
+   "tree": true,
+   "scale": "zigbee_lqi",
+   "quality": 94,
+   "level": "good",
+   "metrics": {
+    "lqi_source": 239,
+    "relationship_source": "Sibling"
+   }
+  },
+  {
+   "id": "zigbee:84:18:26:00:00:10:00:03|zigbee:84:18:26:00:00:10:00:06",
+   "source": "zigbee:84:18:26:00:00:10:00:03",
+   "target": "zigbee:84:18:26:00:00:10:00:06",
+   "kind": "mesh",
+   "tree": true,
+   "scale": "zigbee_lqi",
+   "quality": 50,
+   "level": "fair",
+   "metrics": {
+    "lqi_source": 127,
+    "relationship_source": "Sibling"
+   }
+  },
+  {
+   "id": "zigbee:84:18:26:00:00:10:00:03|zigbee:84:18:26:00:00:10:00:1c",
+   "source": "zigbee:84:18:26:00:00:10:00:03",
+   "target": "zigbee:84:18:26:00:00:10:00:1c",
+   "kind": "child",
+   "tree": true,
+   "scale": "zigbee_lqi",
+   "quality": 90,
+   "level": "good",
+   "metrics": {
+    "lqi_source": 230
+   }
+  },
+  {
+   "id": "zigbee:84:18:26:00:00:10:00:04|zigbee:84:18:26:00:00:10:00:06",
+   "source": "zigbee:84:18:26:00:00:10:00:04",
+   "target": "zigbee:84:18:26:00:00:10:00:06",
+   "kind": "mesh",
+   "tree": false,
+   "scale": "zigbee_lqi",
+   "quality": 65,
+   "level": "good",
+   "metrics": {
+    "lqi_source": 166,
+    "relationship_source": "Sibling"
+   }
+  },
+  {
+   "id": "zigbee:84:18:26:00:00:10:00:04|zigbee:84:18:26:00:00:10:00:17",
+   "source": "zigbee:84:18:26:00:00:10:00:04",
+   "target": "zigbee:84:18:26:00:00:10:00:17",
+   "kind": "child",
+   "tree": true,
+   "scale": "zigbee_lqi",
+   "quality": 35,
+   "level": "fair",
+   "metrics": {
+    "lqi_source": 90
+   }
+  },
+  {
+   "id": "zigbee:84:18:26:00:00:10:00:04|zigbee:84:18:26:00:00:10:00:1d",
+   "source": "zigbee:84:18:26:00:00:10:00:04",
+   "target": "zigbee:84:18:26:00:00:10:00:1d",
+   "kind": "child",
+   "tree": true,
+   "scale": "zigbee_lqi",
+   "quality": 78,
+   "level": "good",
+   "metrics": {
+    "lqi_source": 200
+   }
+  },
+  {
+   "id": "zigbee:84:18:26:00:00:10:00:05|zigbee:84:18:26:00:00:10:00:18",
+   "source": "zigbee:84:18:26:00:00:10:00:05",
+   "target": "zigbee:84:18:26:00:00:10:00:18",
+   "kind": "child",
+   "tree": true,
+   "scale": "zigbee_lqi",
+   "quality": 35,
+   "level": "fair",
+   "metrics": {
+    "lqi_source": 90
+   }
+  },
+  {
+   "id": "zigbee:84:18:26:00:00:10:00:05|zigbee:84:18:26:00:00:10:00:1e",
+   "source": "zigbee:84:18:26:00:00:10:00:05",
+   "target": "zigbee:84:18:26:00:00:10:00:1e",
+   "kind": "child",
+   "tree": true,
+   "scale": "zigbee_lqi",
+   "quality": 59,
+   "level": "fair",
+   "metrics": {
+    "lqi_source": 150
+   }
+  },
+  {
+   "id": "zigbee:84:18:26:00:00:10:00:06|zigbee:84:18:26:00:00:10:00:19",
+   "source": "zigbee:84:18:26:00:00:10:00:06",
+   "target": "zigbee:84:18:26:00:00:10:00:19",
+   "kind": "child",
+   "tree": true,
+   "scale": "zigbee_lqi",
+   "quality": 16,
+   "level": "poor",
+   "metrics": {
+    "lqi_source": 40
+   }
+  },
+  {
+   "id": "zigbee:84:18:26:00:00:10:00:06|zigbee:84:18:26:00:00:10:00:1f",
+   "source": "zigbee:84:18:26:00:00:10:00:06",
+   "target": "zigbee:84:18:26:00:00:10:00:1f",
+   "kind": "child",
+   "tree": true,
+   "scale": "zigbee_lqi",
+   "quality": 78,
+   "level": "good",
+   "metrics": {
+    "lqi_source": 200
+   }
+  },
+  {
+   "id": "hub|zigbee:84:18:26:00:00:10:00:00",
+   "source": "hub",
+   "target": "zigbee:84:18:26:00:00:10:00:00",
+   "kind": "uplink",
+   "tree": true,
+   "scale": null,
+   "quality": null,
+   "level": "unknown",
+   "metrics": {}
+  },
+  {
+   "id": "matter:1|thread:3e1f00aa12bc907b",
+   "source": "matter:1",
+   "target": "thread:3e1f00aa12bc907b",
+   "kind": "mesh",
+   "tree": true,
+   "scale": "thread_lq",
+   "quality": 100,
+   "level": "good",
+   "metrics": {
+    "lq_source": 3,
+    "rssi_avg_source": -79,
+    "rssi_last_source": -62
+   }
+  },
+  {
+   "id": "matter:1|matter:2",
+   "source": "matter:1",
+   "target": "matter:2",
+   "kind": "mesh",
+   "tree": false,
+   "scale": "thread_lq",
+   "quality": 67,
+   "level": "good",
+   "metrics": {
+    "lq_source": 2,
+    "rssi_avg_source": -65,
+    "rssi_last_source": -84,
+    "lq_target": 2,
+    "rssi_avg_target": -78,
+    "rssi_last_target": -85
+   }
+  },
+  {
+   "id": "matter:1|matter:3",
+   "source": "matter:1",
+   "target": "matter:3",
+   "kind": "mesh",
+   "tree": false,
+   "scale": "thread_lq",
+   "quality": 67,
+   "level": "good",
+   "metrics": {
+    "lq_source": 2,
+    "rssi_avg_source": -73,
+    "rssi_last_source": -61,
+    "lq_target": 3,
+    "rssi_avg_target": -71,
+    "rssi_last_target": -60
+   }
+  },
+  {
+   "id": "matter:1|matter:5",
+   "source": "matter:1",
+   "target": "matter:5",
+   "kind": "mesh",
+   "tree": true,
+   "scale": "thread_lq",
+   "quality": 67,
+   "level": "good",
+   "metrics": {
+    "lq_source": 3,
+    "rssi_avg_source": -78,
+    "rssi_last_source": -85,
+    "lq_target": 2,
+    "rssi_avg_target": -71,
+    "rssi_last_target": -81
+   }
+  },
+  {
+   "id": "matter:1|matter:7",
+   "source": "matter:1",
+   "target": "matter:7",
+   "kind": "child",
+   "tree": true,
+   "scale": "thread_lq",
+   "quality": 33,
+   "level": "fair",
+   "metrics": {
+    "lq_source": 1,
+    "rssi_avg_source": -74,
+    "rssi_last_source": -88,
+    "lq_target": 1,
+    "rssi_avg_target": -87,
+    "rssi_last_target": -84
+   }
+  },
+  {
+   "id": "matter:1|matter:13",
+   "source": "matter:1",
+   "target": "matter:13",
+   "kind": "child",
+   "tree": true,
+   "scale": "thread_lq",
+   "quality": 33,
+   "level": "fair",
+   "metrics": {
+    "lq_source": 1,
+    "rssi_avg_source": -62,
+    "rssi_last_source": -87,
+    "lq_target": 1,
+    "rssi_avg_target": -66,
+    "rssi_last_target": -79
+   }
+  },
+  {
+   "id": "matter:1|matter:19",
+   "source": "matter:1",
+   "target": "matter:19",
+   "kind": "child",
+   "tree": true,
+   "scale": "thread_lq",
+   "quality": 67,
+   "level": "good",
+   "metrics": {
+    "lq_source": 2,
+    "rssi_avg_source": -76,
+    "rssi_last_source": -60,
+    "lq_target": 2,
+    "rssi_avg_target": -66,
+    "rssi_last_target": -90
+   }
+  },
+  {
+   "id": "matter:2|thread:3e1f00aa12bc907b",
+   "source": "matter:2",
+   "target": "thread:3e1f00aa12bc907b",
+   "kind": "mesh",
+   "tree": true,
+   "scale": "thread_lq",
+   "quality": 100,
+   "level": "good",
+   "metrics": {
+    "lq_source": 3,
+    "rssi_avg_source": -70,
+    "rssi_last_source": -82
+   }
+  },
+  {
+   "id": "matter:2|matter:3",
+   "source": "matter:2",
+   "target": "matter:3",
+   "kind": "mesh",
+   "tree": false,
+   "scale": "thread_lq",
+   "quality": 33,
+   "level": "fair",
+   "metrics": {
+    "lq_source": 1,
+    "rssi_avg_source": -90,
+    "rssi_last_source": -68
+   }
+  },
+  {
+   "id": "matter:2|matter:4",
+   "source": "matter:2",
+   "target": "matter:4",
+   "kind": "mesh",
+   "tree": true,
+   "scale": "thread_lq",
+   "quality": 100,
+   "level": "good",
+   "metrics": {
+    "lq_source": 3,
+    "rssi_avg_source": -62,
+    "rssi_last_source": -61
+   }
+  },
+  {
+   "id": "matter:2|matter:6",
+   "source": "matter:2",
+   "target": "matter:6",
+   "kind": "mesh",
+   "tree": false,
+   "scale": "thread_lq",
+   "quality": 33,
+   "level": "fair",
+   "metrics": {
+    "lq_source": 3,
+    "rssi_avg_source": -81,
+    "rssi_last_source": -86,
+    "lq_target": 1,
+    "rssi_avg_target": -73,
+    "rssi_last_target": -77
+   }
+  },
+  {
+   "id": "matter:2|matter:8",
+   "source": "matter:2",
+   "target": "matter:8",
+   "kind": "child",
+   "tree": true,
+   "scale": "thread_lq",
+   "quality": 100,
+   "level": "good",
+   "metrics": {
+    "lq_source": 3,
+    "rssi_avg_source": -72,
+    "rssi_last_source": -72,
+    "lq_target": 3,
+    "rssi_avg_target": -72,
+    "rssi_last_target": -63
+   }
+  },
+  {
+   "id": "matter:14|matter:2",
+   "source": "matter:2",
+   "target": "matter:14",
+   "kind": "child",
+   "tree": true,
+   "scale": "thread_lq",
+   "quality": 100,
+   "level": "good",
+   "metrics": {
+    "lq_source": 3,
+    "rssi_avg_source": -64,
+    "rssi_last_source": -80,
+    "lq_target": 3,
+    "rssi_avg_target": -68,
+    "rssi_last_target": -90
+   }
+  },
+  {
+   "id": "matter:2|matter:20",
+   "source": "matter:2",
+   "target": "matter:20",
+   "kind": "child",
+   "tree": true,
+   "scale": "thread_lq",
+   "quality": 100,
+   "level": "good",
+   "metrics": {
+    "lq_source": 3,
+    "rssi_avg_source": -64,
+    "rssi_last_source": -82,
+    "lq_target": 3,
+    "rssi_avg_target": -77,
+    "rssi_last_target": -89
+   }
+  },
+  {
+   "id": "matter:3|thread:3e1f00aa12bc907b",
+   "source": "matter:3",
+   "target": "thread:3e1f00aa12bc907b",
+   "kind": "mesh",
+   "tree": true,
+   "scale": "thread_lq",
+   "quality": 100,
+   "level": "good",
+   "metrics": {
+    "lq_source": 3,
+    "rssi_avg_source": -69,
+    "rssi_last_source": -82
+   }
+  },
+  {
+   "id": "matter:3|matter:4",
+   "source": "matter:3",
+   "target": "matter:4",
+   "kind": "mesh",
+   "tree": false,
+   "scale": "thread_lq",
+   "quality": 100,
+   "level": "good",
+   "metrics": {
+    "lq_source": 3,
+    "rssi_avg_source": -63,
+    "rssi_last_source": -75
+   }
+  },
+  {
+   "id": "matter:3|matter:5",
+   "source": "matter:3",
+   "target": "matter:5",
+   "kind": "mesh",
+   "tree": false,
+   "scale": "thread_lq",
+   "quality": 67,
+   "level": "good",
+   "metrics": {
+    "lq_source": 2,
+    "rssi_avg_source": -64,
+    "rssi_last_source": -83
+   }
+  },
+  {
+   "id": "matter:3|matter:6",
+   "source": "matter:3",
+   "target": "matter:6",
+   "kind": "mesh",
+   "tree": false,
+   "scale": "thread_lq",
+   "quality": 67,
+   "level": "good",
+   "metrics": {
+    "lq_source": 2,
+    "rssi_avg_source": -89,
+    "rssi_last_source": -87,
+    "lq_target": 3,
+    "rssi_avg_target": -70,
+    "rssi_last_target": -90
+   }
+  },
+  {
+   "id": "matter:3|matter:9",
+   "source": "matter:3",
+   "target": "matter:9",
+   "kind": "child",
+   "tree": true,
+   "scale": "thread_lq",
+   "quality": 100,
+   "level": "good",
+   "metrics": {
+    "lq_source": 3,
+    "rssi_avg_source": -80,
+    "rssi_last_source": -72,
+    "lq_target": 3,
+    "rssi_avg_target": -61,
+    "rssi_last_target": -66
+   }
+  },
+  {
+   "id": "matter:15|matter:3",
+   "source": "matter:3",
+   "target": "matter:15",
+   "kind": "child",
+   "tree": true,
+   "scale": "thread_lq",
+   "quality": 100,
+   "level": "good",
+   "metrics": {
+    "lq_source": 3,
+    "rssi_avg_source": -79,
+    "rssi_last_source": -71,
+    "lq_target": 3,
+    "rssi_avg_target": -75,
+    "rssi_last_target": -63
+   }
+  },
+  {
+   "id": "matter:1|matter:4",
+   "source": "matter:4",
+   "target": "matter:1",
+   "kind": "mesh",
+   "tree": false,
+   "scale": "thread_lq",
+   "quality": 33,
+   "level": "fair",
+   "metrics": {
+    "lq_source": 1,
+    "rssi_avg_source": -74,
+    "rssi_last_source": -72
+   }
+  },
+  {
+   "id": "matter:10|matter:4",
+   "source": "matter:4",
+   "target": "matter:10",
+   "kind": "child",
+   "tree": true,
+   "scale": "thread_lq",
+   "quality": 33,
+   "level": "fair",
+   "metrics": {
+    "lq_source": 1,
+    "rssi_avg_source": -66,
+    "rssi_last_source": -74,
+    "lq_target": 1,
+    "rssi_avg_target": -65,
+    "rssi_last_target": -63
+   }
+  },
+  {
+   "id": "matter:16|matter:4",
+   "source": "matter:4",
+   "target": "matter:16",
+   "kind": "child",
+   "tree": true,
+   "scale": "thread_lq",
+   "quality": 33,
+   "level": "fair",
+   "metrics": {
+    "lq_source": 1,
+    "rssi_avg_source": -87,
+    "rssi_last_source": -75,
+    "lq_target": 1,
+    "rssi_avg_target": -74,
+    "rssi_last_target": -75
+   }
+  },
+  {
+   "id": "matter:4|matter:5",
+   "source": "matter:5",
+   "target": "matter:4",
+   "kind": "mesh",
+   "tree": false,
+   "scale": "thread_lq",
+   "quality": 33,
+   "level": "fair",
+   "metrics": {
+    "lq_source": 1,
+    "rssi_avg_source": -64,
+    "rssi_last_source": -67
+   }
+  },
+  {
+   "id": "matter:11|matter:5",
+   "source": "matter:5",
+   "target": "matter:11",
+   "kind": "child",
+   "tree": true,
+   "scale": "thread_lq",
+   "quality": 100,
+   "level": "good",
+   "metrics": {
+    "lq_source": 3,
+    "rssi_avg_source": -79,
+    "rssi_last_source": -61,
+    "lq_target": 3,
+    "rssi_avg_target": -63,
+    "rssi_last_target": -60
+   }
+  },
+  {
+   "id": "matter:17|matter:5",
+   "source": "matter:5",
+   "target": "matter:17",
+   "kind": "child",
+   "tree": true,
+   "scale": "thread_lq",
+   "quality": 100,
+   "level": "good",
+   "metrics": {
+    "lq_source": 3,
+    "rssi_avg_source": -69,
+    "rssi_last_source": -62,
+    "lq_target": 3,
+    "rssi_avg_target": -64,
+    "rssi_last_target": -63
+   }
+  },
+  {
+   "id": "matter:1|matter:6",
+   "source": "matter:6",
+   "target": "matter:1",
+   "kind": "mesh",
+   "tree": true,
+   "scale": "thread_lq",
+   "quality": 100,
+   "level": "good",
+   "metrics": {
+    "lq_source": 3,
+    "rssi_avg_source": -65,
+    "rssi_last_source": -68
+   }
+  },
+  {
+   "id": "matter:4|matter:6",
+   "source": "matter:6",
+   "target": "matter:4",
+   "kind": "mesh",
+   "tree": false,
+   "scale": "thread_lq",
+   "quality": 100,
+   "level": "good",
+   "metrics": {
+    "lq_source": 3,
+    "rssi_avg_source": -90,
+    "rssi_last_source": -79
+   }
+  },
+  {
+   "id": "matter:12|matter:6",
+   "source": "matter:6",
+   "target": "matter:12",
+   "kind": "child",
+   "tree": true,
+   "scale": "thread_lq",
+   "quality": 67,
+   "level": "good",
+   "metrics": {
+    "lq_source": 2,
+    "rssi_avg_source": -77,
+    "rssi_last_source": -63,
+    "lq_target": 2,
+    "rssi_avg_target": -90,
+    "rssi_last_target": -71
+   }
+  },
+  {
+   "id": "matter:18|matter:6",
+   "source": "matter:6",
+   "target": "matter:18",
+   "kind": "child",
+   "tree": true,
+   "scale": "thread_lq",
+   "quality": 100,
+   "level": "good",
+   "metrics": {
+    "lq_source": 3,
+    "rssi_avg_source": -83,
+    "rssi_last_source": -68,
+    "lq_target": 3,
+    "rssi_avg_target": -75,
+    "rssi_last_target": -86
+   }
+  },
+  {
+   "id": "hub|threadnet:9f3a1c22b4d05e61",
+   "source": "hub",
+   "target": "threadnet:9f3a1c22b4d05e61",
+   "kind": "uplink",
+   "tree": true,
+   "scale": null,
+   "quality": null,
+   "level": "unknown",
+   "metrics": {}
+  },
+  {
+   "id": "thread:3e1f00aa12bc907b|threadnet:9f3a1c22b4d05e61",
+   "source": "threadnet:9f3a1c22b4d05e61",
+   "target": "thread:3e1f00aa12bc907b",
+   "kind": "uplink",
+   "tree": true,
+   "scale": null,
+   "quality": null,
+   "level": "unknown",
+   "metrics": {}
+  },
+  {
+   "id": "thread:3e1f00aa12bc907b|thread:5e1fa21c0b6e9d02",
+   "source": "thread:3e1f00aa12bc907b",
+   "target": "thread:5e1fa21c0b6e9d02",
+   "kind": "inferred",
+   "tree": true,
+   "scale": null,
+   "quality": null,
+   "level": "unknown",
+   "metrics": {}
+  },
+  {
+   "id": "hub|threadnet:7e21c0ffee0a1b2c",
+   "source": "hub",
+   "target": "threadnet:7e21c0ffee0a1b2c",
+   "kind": "uplink",
+   "tree": true,
+   "scale": null,
+   "quality": null,
+   "level": "unknown",
+   "metrics": {}
+  },
+  {
+   "id": "thread:4c2d8e10a3b7f2d9|threadnet:7e21c0ffee0a1b2c",
+   "source": "threadnet:7e21c0ffee0a1b2c",
+   "target": "thread:4c2d8e10a3b7f2d9",
+   "kind": "uplink",
+   "tree": true,
+   "scale": null,
+   "quality": null,
+   "level": "unknown",
+   "metrics": {}
+  },
+  {
+   "id": "hub|ipnet",
+   "source": "hub",
+   "target": "ipnet",
+   "kind": "uplink",
+   "tree": true,
+   "scale": null,
+   "quality": null,
+   "level": "unknown",
+   "metrics": {}
+  },
+  {
+   "id": "ipnet|matter:99",
+   "source": "ipnet",
+   "target": "matter:99",
+   "kind": "uplink",
+   "tree": true,
+   "scale": "rssi",
+   "quality": 31,
+   "level": "fair",
+   "metrics": {
+    "rssi_target": -78
+   }
+  }
+ ],
+ "networks": [
+  {
+   "id": "zigbee:a1:b2:c3:d4:e5:f6:07:18",
+   "protocol": "zigbee",
+   "name": "Zigbee",
+   "attrs": {
+    "channel": 15,
+    "pan_id": "0x1A2B",
+    "extended_pan_id": "a1:b2:c3:d4:e5:f6:07:18",
+    "radio_type": "ezsp"
+   }
+  },
+  {
+   "id": "threadnet:9f3a1c22b4d05e61",
+   "protocol": "thread",
+   "name": "ha-thread-1a2b",
+   "attrs": {
+    "extended_pan_id": "9f3a1c22b4d05e61",
+    "network_name": "ha-thread-1a2b",
+    "channel": 15,
+    "pan_id": "1a2b",
+    "dataset_known": true,
+    "preferred": true,
+    "partition_ids": [
+     1234
+    ],
+    "border_routers": 2
+   }
+  },
+  {
+   "id": "threadnet:7e21c0ffee0a1b2c",
+   "protocol": "thread",
+   "name": "Google-7E21",
+   "attrs": {
+    "extended_pan_id": "7e21c0ffee0a1b2c",
+    "network_name": "Google-7E21",
+    "channel": null,
+    "pan_id": null,
+    "dataset_known": false,
+    "preferred": false,
+    "partition_ids": [],
+    "border_routers": 1
+   }
+  },
+  {
+   "id": "ipnet",
+   "protocol": "ip",
+   "name": "Wi-Fi / Ethernet",
+   "attrs": {}
+  }
+ ],
+ "issues": [
+  {
+   "severity": "warning",
+   "key": "thread_multiple_networks",
+   "params": {
+    "count": 2,
+    "networks": "Google-7E21, ha-thread-1a2b"
+   },
+   "node_ids": [
+    "threadnet:7e21c0ffee0a1b2c",
+    "threadnet:9f3a1c22b4d05e61"
+   ]
+  },
+  {
+   "severity": "warning",
+   "key": "offline",
+   "params": {
+    "count": 2,
+    "protocol": "zigbee"
+   },
+   "node_ids": [
+    "zigbee:84:18:26:00:00:10:00:06",
+    "zigbee:84:18:26:00:00:10:00:1b"
+   ]
+  },
+  {
+   "severity": "warning",
+   "key": "weak_links",
+   "params": {
+    "count": 2
+   },
+   "node_ids": [
+    "zigbee:00:11:22:33:44:55:66:77",
+    "zigbee:84:18:26:00:00:10:00:19"
+   ]
+  },
+  {
+   "severity": "warning",
+   "key": "offline",
+   "params": {
+    "count": 1,
+    "protocol": "thread"
+   },
+   "node_ids": [
+    "matter:13"
+   ]
+  },
+  {
+   "severity": "info",
+   "key": "zigbee_unknown_neighbors",
+   "params": {
+    "count": 1
+   },
+   "node_ids": [
+    "zigbee:00:11:22:33:44:55:66:77"
+   ]
+  },
+  {
+   "severity": "info",
+   "key": "placement_inferred",
+   "params": {
+    "count": 1
+   },
+   "node_ids": [
+    "thread:5e1fa21c0b6e9d02"
+   ]
+  }
+ ],
+ "sources": {
+  "zha": {
+   "available": true
+  },
+  "matter": {
+   "available": true
+  },
+  "thread": {
+   "available": true
+  },
+  "otbr": {
+   "available": true,
+   "api": null,
+   "routers": 0
+  }
+ },
+ "generated_at": 1764582000,
+ "duration_ms": 42
+}
