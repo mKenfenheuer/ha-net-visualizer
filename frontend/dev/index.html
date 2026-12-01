@@ -55,18 +55,40 @@
         localStorage.removeItem("net-visualizer-settings");
       }
       await import("../../custom_components/net_visualizer/frontend/net-visualizer-panel.js");
+      // Realistic registry entries: entity name without the device name,
+      // categories and long entity ids like the live system has.
       const entities = {};
+      const states = {};
+      const add = (node, domain, suffix, name, state, attrs = {}, category = null) => {
+        const slug = node.name.toLowerCase().replace(/[^a-z0-9]+/g, "_");
+        const id = `${domain}.${slug}_${slug}${suffix ? `_${suffix}` : ""}`;
+        entities[id] = { entity_id: id, device_id: node.device_id, name, entity_category: category };
+        states[id] = {
+          entity_id: id,
+          state,
+          attributes: { friendly_name: name ? `${node.name} ${name}` : node.name, ...attrs },
+        };
+      };
       for (const node of demo.nodes) {
         if (!node.device_id) continue;
-        const id = `sensor.${node.device_id}_demo`;
-        entities[id] = { entity_id: id, device_id: node.device_id };
+        add(node, "sensor", "air_quality", null, "Gut");
+        add(node, "sensor", "temperature", "Temperature", "21.3", { unit_of_measurement: "°C" });
+        add(node, "sensor", "humidity", "Humidity", "40.04", { unit_of_measurement: "%" });
+        add(node, "sensor", "carbon_dioxide", "Carbon dioxide", "424.0", { unit_of_measurement: "ppm" });
+        add(node, "button", "identify", "Identify", "unknown", {}, "config");
+        add(node, "switch", "display", "Display", "on", {}, "config");
+        add(node, "update", "firmware", "Firmware", "off", {}, "diagnostic");
+        add(node, "sensor", "rssi", "RSSI", "unavailable", {}, "diagnostic");
       }
+      const formatEntityState = (s) =>
+        s.state === "unavailable" ? "Nicht verfügbar" :
+        s.state === "unknown" ? "Unbekannt" :
+        s.attributes.unit_of_measurement ? `${s.state} ${s.attributes.unit_of_measurement}` : s.state;
       const hass = {
         locale: { language: params.get("lang") ?? "en" },
         themes: { darkMode: !!params.get("dark") },
-        states: Object.fromEntries(
-          Object.keys(entities).map((id) => [id, { entity_id: id, state: "21.5", attributes: { friendly_name: id } }]),
-        ),
+        states,
+        formatEntityState,
         entities,
         async callWS(msg) {
           await new Promise((r) => setTimeout(r, 50));

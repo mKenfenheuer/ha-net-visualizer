@@ -1,6 +1,23 @@
 import { LitElement, css, html, nothing, svg, type PropertyValues, type TemplateResult } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
-import { mdiClose, mdiContentCopy, mdiOpenInNew, mdiPlay, mdiRefresh, mdiStethoscope, mdiStop } from "@mdi/js";
+import {
+  mdiClose,
+  mdiContentCopy,
+  mdiEye,
+  mdiFormatListBulleted,
+  mdiGestureTapButton,
+  mdiLightbulb,
+  mdiOpenInNew,
+  mdiPackageUp,
+  mdiPlay,
+  mdiRadioboxMarked,
+  mdiRayVertex,
+  mdiRefresh,
+  mdiShape,
+  mdiStethoscope,
+  mdiStop,
+  mdiToggleSwitch,
+} from "@mdi/js";
 import { LEVEL_COLORS, PROTOCOL_COLORS, nodeIcon } from "../icons";
 import type { Localize, StringKey } from "../localize";
 import type { HomeAssistant, NvLink, NvNode, NvTopology, PingResult } from "../types";
@@ -8,6 +25,25 @@ import { fireEvent, formatDuration, formatTime, linkLabel, relativeTime } from "
 
 type Tab = "overview" | "links" | "ping" | "entities" | "raw";
 type Row = [string, unknown];
+
+type EntityGroup = "controls" | "sensors" | "config" | "diagnostic";
+const ENTITY_GROUPS: EntityGroup[] = ["controls", "sensors", "config", "diagnostic"];
+const SENSOR_DOMAINS = new Set(["sensor", "binary_sensor", "event", "image", "camera"]);
+
+const DOMAIN_ICONS: Record<string, string> = {
+  light: mdiLightbulb,
+  switch: mdiToggleSwitch,
+  button: mdiGestureTapButton,
+  sensor: mdiEye,
+  binary_sensor: mdiRadioboxMarked,
+  number: mdiRayVertex,
+  select: mdiFormatListBulleted,
+  update: mdiPackageUp,
+};
+
+function domainIcon(entityId: string): string {
+  return DOMAIN_ICONS[entityId.split(".")[0]] ?? mdiShape;
+}
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -502,28 +538,72 @@ export class NvDetails extends LitElement {
     <div class="chart-axis"><span>0 ms</span><span>${Math.round(max)} ms</span></div>`;
   }
 
+  private _entityName(entityId: string, entry: { name?: string | null }): string {
+    const stateObj = this.hass.states[entityId];
+    const friendly: string | undefined = stateObj?.attributes?.friendly_name;
+    const device = this.node.name;
+    if (entry.name) return entry.name;
+    // Like the device page: drop the device name in front of the entity name.
+    if (friendly && device && friendly.startsWith(`${device} `)) {
+      return friendly.slice(device.length + 1);
+    }
+    return friendly ?? entityId;
+  }
+
   private _renderEntities() {
-    const entities = Object.values(this.hass.entities ?? {})
-      .filter((e) => e.device_id === this.node.device_id)
-      .sort((a, b) => a.entity_id.localeCompare(b.entity_id));
-    if (!entities.length) return html`<p class="empty">${this.localize("entities_none")}</p>`;
-    return html`<ul class="entities">
-      ${entities.map((e) => {
-        const stateObj = this.hass.states[e.entity_id];
-        const name = stateObj?.attributes?.friendly_name ?? e.name ?? e.entity_id;
-        const value = stateObj
-          ? this.hass.formatEntityState
-            ? this.hass.formatEntityState(stateObj)
-            : stateObj.state
-          : "—";
-        return html`<li>
-          <button class="entity" @click=${() => fireEvent(this, "hass-more-info", { entityId: e.entity_id })}>
-            <span class="entity-name">${name}<span class="secondary mono">${e.entity_id}</span></span>
-            <span class="entity-state">${value}</span>
-          </button>
-        </li>`;
-      })}
-    </ul>`;
+    const l = this.localize;
+    const entities = Object.values(this.hass.entities ?? {}).filter(
+      (e) => e.device_id === this.node.device_id,
+    );
+    if (!entities.length) return html`<p class="empty">${l("entities_none")}</p>`;
+    const group = (e: (typeof entities)[number]): EntityGroup => {
+      if (e.entity_category === "config") return "config";
+      if (e.entity_category === "diagnostic") return "diagnostic";
+      return SENSOR_DOMAINS.has(e.entity_id.split(".")[0]) ? "sensors" : "controls";
+    };
+    const hasStateIcon = !!customElements.get("ha-state-icon");
+    return ENTITY_GROUPS.map((key) => {
+      const members = entities
+        .filter((e) => group(e) === key)
+        .map((e) => ({ entry: e, name: this._entityName(e.entity_id, e) }))
+        // The main entity (no own name) first, like the device page.
+        .sort(
+          (a, b) =>
+            Number(!!a.entry.name) - Number(!!b.entry.name) ||
+            a.name.localeCompare(b.name, undefined, { numeric: true }),
+        );
+      if (!members.length) return nothing;
+      return html`<h3>${l(`entities_${key}`)}</h3>
+        <ul class="entities">
+          ${members.map(({ entry, name }) => {
+            const stateObj = this.hass.states[entry.entity_id];
+            const value = stateObj
+              ? this.hass.formatEntityState
+                ? this.hass.formatEntityState(stateObj)
+                : stateObj.state
+              : "—";
+            const unavailable = !stateObj || stateObj.state === "unavailable";
+            return html`<li>
+              <button
+                class="entity ${entry.hidden ? "hidden" : ""}"
+                title=${entry.entity_id}
+                @click=${() => fireEvent(this, "hass-more-info", { entityId: entry.entity_id })}
+              >
+                <span class="entity-icon ${unavailable ? "unavailable" : ""}">
+                  ${hasStateIcon && stateObj
+                    ? html`<ha-state-icon .hass=${this.hass} .stateObj=${stateObj}></ha-state-icon>`
+                    : html`<svg viewBox="0 0 24 24"><path d=${domainIcon(entry.entity_id)}></path></svg>`}
+                </span>
+                <span class="entity-text">
+                  <span class="entity-name">${name}</span>
+                  <span class="entity-id">${entry.entity_id}</span>
+                </span>
+                <span class="entity-state ${unavailable ? "unavailable" : ""}">${value}</span>
+              </button>
+            </li>`;
+          })}
+        </ul>`;
+    });
   }
 
   private _renderRaw() {
@@ -878,36 +958,78 @@ export class NvDetails extends LitElement {
     .entities {
       list-style: none;
       padding: 0;
-      margin: 0;
+      margin: 0 0 8px;
     }
     .entity {
       display: flex;
       width: 100%;
-      justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 16px;
       border: none;
       background: none;
       font: inherit;
       color: inherit;
       text-align: left;
-      padding: 10px 4px;
-      border-bottom: 1px solid var(--divider-color);
+      padding: 8px 8px;
+      border-radius: 10px;
       cursor: pointer;
+      min-height: 52px;
     }
     .entity:hover {
       background: var(--secondary-background-color);
     }
-    .entity-name {
+    .entity.hidden {
+      opacity: 0.55;
+    }
+    .entity-icon {
+      width: 40px;
+      height: 40px;
+      flex: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--state-icon-color, var(--secondary-text-color));
+    }
+    .entity-icon.unavailable {
+      color: var(--disabled-text-color);
+    }
+    .entity-icon svg {
+      width: 24px;
+      height: 24px;
+    }
+    .entity-text {
+      flex: 1;
+      min-width: 0;
       display: flex;
       flex-direction: column;
-      min-width: 0;
+    }
+    .entity-name {
       font-size: 14px;
+      line-height: 20px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .entity-id {
+      font-size: 12px;
+      line-height: 16px;
+      color: var(--secondary-text-color);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
     .entity-state {
-      color: var(--secondary-text-color);
+      flex: none;
+      max-width: 40%;
       font-size: 14px;
+      color: var(--primary-text-color);
       text-align: right;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .entity-state.unavailable {
+      color: var(--disabled-text-color);
     }
     button:focus-visible,
     select:focus-visible {
