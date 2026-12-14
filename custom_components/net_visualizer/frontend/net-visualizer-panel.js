@@ -1180,8 +1180,14 @@ ${C.model}`:""}</title>
       </div>
     </div>`}};u.styles=P`
     :host {
-      display: block;
-      height: 100%;
+      /* ha-panel-custom pads for the safe areas but gives the panel no
+         height, so size against the viewport instead of the parent. */
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      height: 100vh;
+      height: calc(100dvh - var(--safe-area-inset-top, 0px) - var(--safe-area-inset-bottom, 0px));
+      overflow: hidden;
       color-scheme: light;
       background: var(--primary-background-color);
       color: var(--primary-text-color);
@@ -1203,6 +1209,7 @@ ${C.model}`:""}</title>
       flex: none;
     }
     .header {
+      flex: none;
       display: flex;
       align-items: center;
       gap: 4px;
@@ -1308,7 +1315,8 @@ ${C.model}`:""}</title>
     .content {
       position: relative;
       display: flex;
-      height: calc(100% - var(--header-height, 56px));
+      flex: 1 1 auto;
+      min-height: 0;
     }
     .sidebar {
       width: 300px;

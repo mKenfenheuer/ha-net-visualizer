@@ -6,7 +6,7 @@
     <title>Mesh Networks – dev harness</title>
     <!--
       Serve the repository root and open /frontend/dev/index.html.
-      Query parameters: ?dark=1  ?lang=de  ?view=infrastructure  ?select=<node id>  ?tab=ping  ?ping=1  ?narrow=1
+      Query parameters: ?dark=1  ?lang=de  ?view=infrastructure  ?select=<node id>  ?tab=ping  ?ping=1  ?narrow=1  ?sidebar=0
     -->
     <style>
       html, body { margin: 0; height: 100%; }
@@ -41,7 +41,8 @@
         --app-header-text-color: #e1e1e1;
         --app-header-border-bottom: 1px solid rgba(225, 225, 225, 0.12);
       }
-      net-visualizer-panel { display: block; height: 100vh; }
+      /* Mimic ha-panel-custom: block container with safe-area padding, no height. */
+      .ha-panel-custom { display: block; box-sizing: border-box; }
     </style>
   </head>
   <body>
@@ -49,8 +50,14 @@
       const params = new URLSearchParams(location.search);
       if (params.get("dark")) document.body.classList.add("dark");
       const demo = await (await fetch("./demo.json")).json();
-      if (params.get("view")) {
-        localStorage.setItem("net-visualizer-settings", JSON.stringify({ view: params.get("view") }));
+      if (params.get("view") || params.get("sidebar")) {
+        localStorage.setItem(
+          "net-visualizer-settings",
+          JSON.stringify({
+            view: params.get("view") ?? "topology",
+            sidebar: params.get("sidebar") !== "0",
+          }),
+        );
       } else {
         localStorage.removeItem("net-visualizer-settings");
       }
@@ -105,7 +112,10 @@
       panel.hass = hass;
       panel.narrow = !!params.get("narrow");
       panel.panel = { title: "Mesh Networks" };
-      document.body.append(panel);
+      const container = document.createElement("div");
+      container.className = "ha-panel-custom";
+      container.append(panel);
+      document.body.append(container);
       if (params.get("select")) {
         setTimeout(() => {
           panel._select(params.get("select"), true);
